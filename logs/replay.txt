@@ -1,0 +1,41 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (3 jobs).
+structure MarkerRigidity.Laws (F : Type) [Zero F] [Add F] [Sub F] [Mul F] : Prop
+number of parameters: 5
+fields:
+  MarkerRigidity.Laws.add_zero : ∀ (x : F), x + 0 = x
+  MarkerRigidity.Laws.zero_add : ∀ (x : F), 0 + x = x
+  MarkerRigidity.Laws.assoc : ∀ (x y z : F), x + y + z = x + (y + z)
+  MarkerRigidity.Laws.add_sub : ∀ (x y z : F), x + y - z = x + (y - z)
+  MarkerRigidity.Laws.sub_add : ∀ (x y z : F), x - y + z = x + (z - y)
+  MarkerRigidity.Laws.cancel : ∀ (x y : F), x + y - x = y
+  MarkerRigidity.Laws.undo : ∀ (x y : F), x - y + y = x
+  MarkerRigidity.Laws.distribute : ∀ (a x y : F), a * (x + y) = a * x + a * y
+  MarkerRigidity.Laws.mul_zero : ∀ (a : F), a * 0 = 0
+  MarkerRigidity.Laws.zero_mul : ∀ (a : F), 0 * a = 0
+  MarkerRigidity.Laws.sub_ne : ∀ (x y : F), x ≠ y → x - y ≠ 0
+  MarkerRigidity.Laws.solve : ∀ (u v : F), u ≠ 0 → ∃ a, a * u = v
+  MarkerRigidity.Laws.cyclic : ∀ (u : F), u ≠ 0 → ∀ (P : F → Prop), P 0 → (∀ (x : F), P x → P (x + u)) → ∀ (x : F), P x
+constructor:
+  MarkerRigidity.Laws.mk {F : Type} [Zero F] [Add F] [Sub F] [Mul F] (add_zero : ∀ (x : F), x + 0 = x)
+    (zero_add : ∀ (x : F), 0 + x = x) (assoc : ∀ (x y z : F), x + y + z = x + (y + z))
+    (add_sub : ∀ (x y z : F), x + y - z = x + (y - z)) (sub_add : ∀ (x y z : F), x - y + z = x + (z - y))
+    (cancel : ∀ (x y : F), x + y - x = y) (undo : ∀ (x y : F), x - y + y = x)
+    (distribute : ∀ (a x y : F), a * (x + y) = a * x + a * y) (mul_zero : ∀ (a : F), a * 0 = 0)
+    (zero_mul : ∀ (a : F), 0 * a = 0) (sub_ne : ∀ (x y : F), x ≠ y → x - y ≠ 0)
+    (solve : ∀ (u v : F), u ≠ 0 → ∃ a, a * u = v)
+    (cyclic : ∀ (u : F), u ≠ 0 → ∀ (P : F → Prop), P 0 → (∀ (x : F), P x → P (x + u)) → ∀ (x : F), P x) :
+    MarkerRigidity.Laws F
+MarkerRigidity.affine {F : Type} [Zero F] [Add F] [Sub F] [Mul F] (L : MarkerRigidity.Laws F) (D : F → Prop)
+  (f g h : F → F) (matching : ∀ (i d : F), D d → g (i + d) = f i + h d) (d e : F) (hd : D d) (he : D e) (hne : d ≠ e)
+  (himage : h d ≠ h e) : ∃ a c, a ≠ 0 ∧ (∀ (x : F), g x = g 0 + a * x) ∧ ∀ (x : F), D x → h x = c + a * x
+'MarkerRigidity.affine' does not depend on any axioms
+MarkerRigidity.seven (a c : Fin 7) :
+  a ≠ 0 → ¬(MarkerRigidity.inE c = true ∧ MarkerRigidity.inE (c + a) = true ∧ MarkerRigidity.inE (c + a + a) = true)
+'MarkerRigidity.seven' depends on axioms: [propext]
+MarkerRigidity.noMatchingSeven (f g h : Fin 7 → Fin 7)
+  (matching : ∀ (i d : Fin 7), d = 0 ∨ d = 1 ∨ d = 2 → g (i + d) = f i + h d) (distinct : h 1 ≠ h 0)
+  (images : MarkerRigidity.inE (h 0) = true ∧ MarkerRigidity.inE (h 1) = true ∧ MarkerRigidity.inE (h 2) = true) : False
+'MarkerRigidity.noMatchingSeven' depends on axioms: [propext, Quot.sound]
+replaying MarkerRigidity
+leanchecker MarkerRigidity exited successfully

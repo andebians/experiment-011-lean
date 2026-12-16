@@ -1,0 +1,5 @@
+name = "markerRigidity"
+defaultTargets = ["MarkerRigidity"]
+
+[[lean_lib]]
+name = "MarkerRigidity"
