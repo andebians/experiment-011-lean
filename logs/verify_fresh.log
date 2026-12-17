@@ -1,0 +1,516 @@
+== 1. environment ==
+2026-12-17T22:27:36Z
+Darwin arm64
+lean-toolchain: leanprover/lean4:v4.34.1
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+== 2. sources (sha256) ==
+2026-12-17T22:27:36Z
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+60c199d378824b9ca22a82fc67c2f7732b99945b3c66b8218ff9c06d7566ddc9  lakefile.toml
+3d6a34d8fce1b5547618d53520a60072c40791f244dd11ec88eb072d8680adae  lake-manifest.json
+8e3e9750fe7c8773b46ff9078ee10e804cc630321d8f1ad0817880e634a22a72  verify.sh
+41da481f19f8e67dba57c3bca20e455940a8edc9d3797f4736c2af906eeb4c12  PowerMaps.lean
+ce234ac3fe5c7701de30c5168cef7b768c52d0a419e935eb4ac267d1df3b529f  PowerMaps/Abundance.lean
+c3e4e8228c2904ad54ed6e400423c5a42af144b241e427992d187dd8de42117e  PowerMaps/AffineIso.lean
+f53b09792a52f18075a680a7f629d9ac5891122b174f36e035af4945a188a901  PowerMaps/Audit/Statements.lean
+4c27cdab141c5354c9048e8194c7d7ef5123700e49f45b67768a5d166540300f  PowerMaps/AxisMass.lean
+fff3a12a4d261d7b8e4567dd3bc6dc3ca13d607af8d2f4c2d011fb5def51374f  PowerMaps/Bounded.lean
+db77be20b18173f3280970106464d4f9a37350b504020d5e8ab6562dc2a9f5ee  PowerMaps/Breadth.lean
+4ebaba4013e3ab660a32867d49de982b4b6b294057570c50a4f7c9e2d8950b37  PowerMaps/ClassProduct.lean
+9f715f8c6e51ad1fa9a1fd160f22af8433f00fb60157fbaa73ea4f1bab9fd823  PowerMaps/ClosedCount.lean
+b001b442b83305b7333d46199650a459e96b239d4b54f7d543e28747cb9e4bb3  PowerMaps/Complement.lean
+3d6d1cde28226b7305c2cb2fd7ccb49b508565572112d2cb1f21b833b2e60200  PowerMaps/Containment.lean
+ad0a793dcb53c29a0bb881c34a37562a6a5ac281d22df7b2a550a35e8e43821e  PowerMaps/CyclicLayers.lean
+e3d59049cb549a117cc8a5c6493b0ede5e818af729ba6054ab82b85cbd230174  PowerMaps/DegreeFormula.lean
+cefc2097c1c48475b35bdf62a3131d6ef689d9ac55e64cac29bfdd0020f0ddd6  PowerMaps/Degrees.lean
+021a5e847d6f7ee10b994743eb9f3fc86799eff17de29b899e81fec4a6984274  PowerMaps/DiagonalReduction.lean
+5d895cf7ec84f3bfe36a8d8d7f7401728311d02528976d06fdbdd4657d7692a6  PowerMaps/Expansion.lean
+a1138063ebcc1c507a9c0d54a5a9c71ec1798706206c077cc3ac03d054d01d4a  PowerMaps/Extend.lean
+6655f307ca95ae6ae246f46dc0e0579d6ca441f67a9a25015d1bc0d050e71cd5  PowerMaps/Fibres.lean
+6907ac88ab22565f3b4bd5654122ad2a1b47dc21aab5619418072d4bfbe05e02  PowerMaps/FreeCount.lean
+17e9210ad12922208386435bb192f83ce0f3064cfc56346a53796836d7436d4d  PowerMaps/FreeMatch.lean
+b8b687fe71621b3ae4a7d08d36981414bbfeb67a255033640d525c6c9752046a  PowerMaps/Gamma.lean
+dae5937552a6699662a638abbe17829d08a7b26340a47956e65f4af08a137954  PowerMaps/GradedMatch.lean
+5f8db9264486f79dc87aff9eef81f31380caa47d37e036b5ed03aa9ac5831510  PowerMaps/GraphCount.lean
+656139ad81dd64d737d86410cbe1beb6801c7cbfbb38b9a52046964528cb1164  PowerMaps/Growth.lean
+9ee37191f4943ca714e3455983b4154d20383454c54b9df7f211e742356f1b84  PowerMaps/Histogram.lean
+2a28efa4ccd2cedbd63e30fa42f2f0dde6847818e25a84ad268e0bde85926e07  PowerMaps/Individual.lean
+8f6daa1581e28ca5ab15fd35e4e5e03d7a1314cf71f0ff82c01ce93a8c8126e1  PowerMaps/IntersectionCounts.lean
+b633679aa928ddb053e96f2fbce633c5b285e935c189dc9104e115d764e2683b  PowerMaps/LeftCount.lean
+2a0751f2f5051616ce39022a6acc3cf68f622bfac45525af7205de951ddcacb2  PowerMaps/LeftProfiles.lean
+fc886613dfacebf260cc327d5db71ceae3a23d4d5f0c2a36960bbc86c65659f8  PowerMaps/LiftTrees.lean
+f626cc31799075f810f7053cdf13f38a38c458039d1dd04a2ca163bbb0079595  PowerMaps/LineSizes.lean
+9f59503ceddcccf8fd31fdd560332686e2631d910c4d6da074791ffd35138150  PowerMaps/Lines.lean
+a5b5538cf9bb8881c556c8d7ebcdd5bc99e8e0a95a506adc8be635b4b3318a0d  PowerMaps/LogFactorial.lean
+567e2d3298007e290c8d9ba0e6840144cabc28c6a52b6d1891d68788f94afb7b  PowerMaps/LogJ.lean
+761e1e34991b5c96f9e597ee2fc3189fc5cbd6aaecb3c642d628c55fff5fd00d  PowerMaps/LogPack.lean
+5836f28720d37987636548ba904a7a9fd4e832e9cd2db0251f3d0e026358f885  PowerMaps/LogXY.lean
+56f06e4f5a8866a1092767273b798db1368048d69e823daa1a2f5d0253af56b4  PowerMaps/MarkerColumns.lean
+d14a68124c33e99215e9a90725d0a333c9c711cdc62a075f43cc933ceeaf4cf6  PowerMaps/MarkerFibres.lean
+abcdeb81bbbefba1d90cc42cc6c903098fddd47d376ec00d658ab85fe52259fc  PowerMaps/MarkerRigidity.lean
+1fae62c745bda3dd5620dccda51bf7d53219d7d77eec6e310973c88c879b029d  PowerMaps/MatchAxes.lean
+827fc205e85717a8f262195b8ae7013d22bf5f6648a8c44c0695d93f330ab203  PowerMaps/Moments.lean
+493b9604175ca9cea823edd926d8e0968fda91876142def79666fb7a6b442192  PowerMaps/Names.lean
+c3dc8f74915de2537822a4b4cf6ee138147a809c437512a01c1eb6be082f301e  PowerMaps/Narrow.lean
+2704d8173dfa91d5261bd2d7ad6aadedd73e549937cbec2699bec4ab525c4bfd  PowerMaps/OnePower.lean
+c3a384e1492cc126f8fc4510289ea82a5b3ffda5612273eeb7819bdacdc0bfd8  PowerMaps/OrbitCounts.lean
+dd781295126813b50100dd7e5114fa662bc1f0f0b216006e1f3be97e4949bca3  PowerMaps/Orient.lean
+b2605c189d61b901172a4ea379cab52eb8487ff9890213f57bf591dfd8bd771a  PowerMaps/Pencil.lean
+f011e85247735f325755636c316b3a01b70145bc8cbd3f01d45d0ff5b0262e4d  PowerMaps/PowerIncidence.lean
+f5ba6876992d1e1e333355670cb0a0f06932c7bebaf72d051af5dc198f74e101  PowerMaps/PowerOrbits.lean
+36258c569f2fdb890cbef4f7121c1e990c737899e8023d6077d55ff97512f8b3  PowerMaps/PowerRank.lean
+a341d0329d64947d3f987474c276f84735f8479c8d43938860368e1461d1533b  PowerMaps/PowerWidth.lean
+1359e0e6cd9e40bd495a540d1e2a069b921e30e6a1fa124f1e3f40f983b12938  PowerMaps/Primary.lean
+7d760904be4bcb1c3037be6b0ca07e86cbc75ee6fb61d05e52a26316005eae09  PowerMaps/PrimaryTrees.lean
+be8c552812aa8680e8dffddbc46ad608fe296cc9114cee0b6bcdbac35542ea78  PowerMaps/PrimeMarkers.lean
+b20c360c80bb3860f1f09cd9bbc48c69c419331493b27ea284491d437432fd47  PowerMaps/ProfileProduct.lean
+1411c7a5e3a1be5f6fe36348fcff1a7cb89bd23b19f16a1544948e96c5bbfcb3  PowerMaps/QuotientCount.lean
+6df2c6ec2814394584bb4c23e7b96048e370af3d1be0d41f78869512ac568c7e  PowerMaps/RankMeet.lean
+38dca7f58caa15d23e8109149bb4e89c7b41744e8f1fb2c33555f2777cb08e87  PowerMaps/Realize.lean
+3c6701f9af0f7da3d5e4b95503dd6e54d057b9c179a349e4dbe986955e874b86  PowerMaps/Reconstruction.lean
+5a3a5c48294bf26e6b958a5d74720edba3aa1958a978e1aecb0a5384b5c5b519  PowerMaps/RecoverColors.lean
+d8e5d06b6b7b9dce2bcdeb07bf618e665f8f61a9764abddc3aae9713ebba586d  PowerMaps/RightCount.lean
+8b4c68900ed594f8cddbfe85d989411439ba3e362dcacec55d69de357f2755f3  PowerMaps/RightProfiles.lean
+03716976c2c15a689287c4c47bf9b8efc72abeec5ab7063dcc9fb4ae6268f5c9  PowerMaps/RowCount.lean
+be80b422041d5d24d9eeaf6a8361462a0ac54fe0bfa84cb6970b569f1049fd17  PowerMaps/Secants.lean
+457d8e87cf3b8201b09ce417d54c942c5b36ed65d2e63e9d45901d19414a2313  PowerMaps/Separation.lean
+6efb370e4fdeffce3832b33f443dbb5f519b93d055c05212055fa5505b6fe9bf  PowerMaps/SignatureCount.lean
+17744eb1ef834f43e3aa74b29798d37358c934a8b12f0a5e29a825764f3aeaef  PowerMaps/Signatures.lean
+79a54cde38ea2e263e59461f36de8e95e5f9355041d615f5434255e4f99d9da0  PowerMaps/Splitting.lean
+8d7f16ae66ed373b335a02993fd26aed287f65c0a3e6f9eb378dd30967fa3b43  PowerMaps/SylowParts.lean
+9eff574952e6477058230e4c952b2d724d16b35375285827170d32e7689e5bb2  PowerMaps/TorsionIso.lean
+f550ab31d85b1d4f1febb51466dfff868eafc16bf2fea3531c8794ef322d12c4  PowerMaps/TreeRecovery.lean
+3240eb7d831e0c02b1920ad5a56859cb3e1db6f10bd9a7dab1f48dd283604dde  PowerMaps/TreeSize.lean
+844d7dcb2cb1926e680ff2afffbe1252c47f65af8220b7e30eb0ec2e9d4ea28b  PowerMaps/TreeTests.lean
+e953b694ba10cee7cb2fd281e27cdc07ce8acb68c15cb82dd3a3c820748a5e77  PowerMaps/Twists.lean
+140b667836d0cca37200ad1b3d7e6d93b868959f354adfa70813dd8976d06398  PowerMaps/TwoPowers.lean
+f6ea367bade913db14d842969a15fce3a4814bce665f3da12537a1421de4ef60  PowerMaps/Uniform.lean
+c9c687be1d7559a9132dd3bbd84b5f90523af3ea078d19004aabf1830da04979  PowerMaps/WholeCount.lean
+6a61cf9a07e795ea50055aa1e012f1932bb94355fa5a04a67342788a1776f6fa  PowerMaps/WitnessPair.lean
+== 3. text scan of the sources for forbidden words ==
+2026-12-17T22:27:36Z
+none of sorry sorryAx admit axiom native_decide ofReduceBool implemented_by extern unsafe skipKernelTC found in 78 files
+== 4. fetching the dependencies and the prebuilt Mathlib files ==
+2026-12-17T22:27:36Z
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 8908 file(s)
+== 5. dependencies against lake-manifest.json ==
+2026-12-17T22:27:45Z
+Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
+LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
+Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+importGraph e928b72544873815af278d38681b31c0293588e3
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
+proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+all 9 dependencies at the commits of lake-manifest.json
+== 6. build (lake build) ==
+2026-12-17T22:27:45Z
+✔ [1005/1258] Built PowerMaps.IntersectionCounts (467ms)
+ℹ [2182/2517] Built PowerMaps.CyclicLayers (500ms)
+info: PowerMaps/CyclicLayers.lean:45:0: 'IntersectionCounts.boundedWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8926/9002] Built PowerMaps.MarkerRigidity (838ms)
+ℹ [8927/9002] Built PowerMaps.RankMeet (7.5s)
+info: PowerMaps/RankMeet.lean:50:0: 'TreeTests.shortMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8928/9002] Built PowerMaps.OrbitCounts (7.5s)
+info: PowerMaps/OrbitCounts.lean:52:0: 'OrbitCounts.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8929/9002] Built PowerMaps.Twists (8.3s)
+info: PowerMaps/Twists.lean:117:0: 'Twists.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8930/9002] Built PowerMaps.Moments (7.7s)
+info: PowerMaps/Moments.lean:131:0: 'Moments.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8931/9002] Built PowerMaps.PrimeMarkers (16s)
+info: PowerMaps/PrimeMarkers.lean:40:0: 'MarkerRigidity.affinePrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8932/9002] Built PowerMaps.PowerIncidence (17s)
+info: PowerMaps/PowerIncidence.lean:67:0: 'PowerIncidence.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/PowerIncidence.lean:117:0: 'PowerIncidence.incidence' depends on axioms: [Classical.choice, Quot.sound]
+ℹ [8933/9002] Built PowerMaps.TreeTests (18s)
+info: PowerMaps/TreeTests.lean:86:0: 'TreeTests.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8934/9002] Built PowerMaps.Reconstruction (18s)
+info: PowerMaps/Reconstruction.lean:147:0: 'Reconstruction.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8935/9002] Built PowerMaps.Primary (13s)
+info: PowerMaps/Primary.lean:76:0: 'Primary.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8936/9002] Built PowerMaps.FreeCount (14s)
+info: PowerMaps/FreeCount.lean:55:0: 'OrbitCounts.freeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8937/9002] Built PowerMaps.RowCount (14s)
+info: PowerMaps/RowCount.lean:77:0: 'RowCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8938/9002] Built PowerMaps.GraphCount (14s)
+info: PowerMaps/GraphCount.lean:110:0: 'GraphCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8939/9002] Built PowerMaps.TreeRecovery (11s)
+info: PowerMaps/TreeRecovery.lean:83:0: 'TreeTests.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8940/9002] Built PowerMaps.QuotientCount (11s)
+info: PowerMaps/QuotientCount.lean:81:0: 'GraphCount.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8941/9002] Built PowerMaps.DiagonalReduction (11s)
+info: PowerMaps/DiagonalReduction.lean:82:0: 'PowerIncidence.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/DiagonalReduction.lean:138:0: 'PowerIncidence.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8942/9002] Built PowerMaps.TorsionIso (11s)
+info: PowerMaps/TorsionIso.lean:156:0: 'KernelIso.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8943/9002] Built PowerMaps.RecoverColors (12s)
+info: PowerMaps/RecoverColors.lean:54:0: 'Primary.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8944/9002] Built PowerMaps.Bounded (13s)
+info: PowerMaps/Bounded.lean:185:0: 'TreeTests.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8945/9002] Built PowerMaps.ClassProduct (12s)
+info: PowerMaps/ClassProduct.lean:68:0: 'GraphCount.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/ClassProduct.lean:80:0: 'GraphCount.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8946/9002] Built PowerMaps.MarkerColumns (13s)
+info: PowerMaps/MarkerColumns.lean:90:0: 'MarkerColumns.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8947/9002] Built PowerMaps.Fibres (8.7s)
+info: PowerMaps/Fibres.lean:102:0: 'Reconstruction.edgeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8948/9002] Built PowerMaps.Splitting (8.7s)
+info: PowerMaps/Splitting.lean:93:0: 'KernelIso.splitBij' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8949/9002] Built PowerMaps.PrimaryTrees (8.7s)
+info: PowerMaps/PrimaryTrees.lean:275:0: 'TreeTests.recoverPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8950/9002] Built PowerMaps.PowerOrbits (8.3s)
+info: PowerMaps/PowerOrbits.lean:86:0: 'GraphCount.localCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/PowerOrbits.lean:115:0: 'GraphCount.pairUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/PowerOrbits.lean:116:0: 'GraphCount.allUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/PowerOrbits.lean:150:0: 'GraphCount.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8951/9002] Built PowerMaps.Extend (10s)
+info: PowerMaps/Extend.lean:208:0: 'TreeTests.allPrimary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8952/9002] Built PowerMaps.Gamma (11s)
+info: PowerMaps/Gamma.lean:141:0: 'KernelIso.gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Gamma.lean:142:0: 'KernelIso.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8953/9002] Built PowerMaps.Lines (11s)
+info: PowerMaps/Lines.lean:153:0: 'MarkerColumns.affineImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Lines.lean:168:0: 'MarkerColumns.groupToAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8954/9002] Built PowerMaps.Abundance (11s)
+info: PowerMaps/Abundance.lean:84:0: 'MarkerColumns.abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Abundance.lean:108:0: 'MarkerColumns.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8955/9002] Built PowerMaps.FreeMatch (6.6s)
+ℹ [8956/9002] Built PowerMaps.Containment (7.2s)
+info: PowerMaps/Containment.lean:115:0: 'TreeTests.exactCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8957/9002] Built PowerMaps.AffineIso (7.7s)
+info: PowerMaps/AffineIso.lean:89:0: 'MarkerColumns.affineToGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/AffineIso.lean:90:0: 'MarkerColumns.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8958/9002] Built PowerMaps.GradedMatch (4.9s)
+ℹ [8959/9002] Built PowerMaps.TreeSize (7.2s)
+info: PowerMaps/TreeSize.lean:48:0: 'TreeTests.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/TreeSize.lean:101:0: 'TreeTests.finiteTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8960/9002] Built PowerMaps.Separation (7.3s)
+info: PowerMaps/Separation.lean:110:0: 'TreeTests.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8961/9002] Built PowerMaps.Orient (7.9s)
+info: PowerMaps/Orient.lean:107:0: 'MarkerColumns.orientSur' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Orient.lean:149:0: 'MarkerColumns.dualRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8962/9002] Built PowerMaps.Realize (4.7s)
+info: PowerMaps/Realize.lean:56:0: 'MarkerColumns.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8963/9002] Built PowerMaps.Complement (7.5s)
+info: PowerMaps/Complement.lean:52:0: 'TreeTests.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8964/9002] Built PowerMaps.OnePower (7.7s)
+info: PowerMaps/OnePower.lean:104:0: 'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8965/9002] Built PowerMaps.MatchAxes (7.0s)
+info: PowerMaps/MatchAxes.lean:90:0: 'MarkerColumns.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8966/9002] Built PowerMaps.Narrow (5.6s)
+info: PowerMaps/Narrow.lean:185:0: 'TreeTests.narrowComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8967/9002] Built PowerMaps.Signatures (5.3s)
+info: PowerMaps/Signatures.lean:89:0: 'MarkerColumns.sigIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8968/9002] Built PowerMaps.Breadth (8.1s)
+info: PowerMaps/Breadth.lean:58:0: 'TreeTests.breadth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8969/9002] Built PowerMaps.LiftTrees (8.2s)
+info: PowerMaps/LiftTrees.lean:85:0: 'Reconstruction.liftCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8970/9002] Built PowerMaps.SignatureCount (7.8s)
+info: PowerMaps/SignatureCount.lean:81:0: 'MarkerColumns.countSignatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8971/9002] Built PowerMaps.ProfileProduct (6.6s)
+info: PowerMaps/ProfileProduct.lean:53:0: 'GraphCount.profileCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8972/9002] Built PowerMaps.Uniform (6.9s)
+info: PowerMaps/Uniform.lean:99:0: 'TreeTests.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/Uniform.lean:154:0: 'TreeTests.rankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8973/9002] Built PowerMaps.PowerWidth (5.8s)
+ℹ [8974/9002] Built PowerMaps.SylowParts (6.2s)
+info: PowerMaps/SylowParts.lean:75:0: 'TreeTests.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/SylowParts.lean:150:0: 'TreeTests.fromCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8975/9002] Built PowerMaps.MarkerFibres (6.1s)
+ℹ [8976/9002] Built PowerMaps.PowerRank (5.2s)
+info: PowerMaps/PowerRank.lean:95:0: 'TreeTests.thinDom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps/PowerRank.lean:155:0: 'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8977/9002] Built PowerMaps.TwoPowers (5.4s)
+info: PowerMaps/TwoPowers.lean:62:0: 'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8978/9002] Built PowerMaps.WholeCount (5.8s)
+info: PowerMaps/WholeCount.lean:98:0: 'MarkerColumns.wholeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8979/9002] Built PowerMaps.WitnessPair (4.7s)
+info: PowerMaps/WitnessPair.lean:30:0: 'MarkerColumns.witnessPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8980/9002] Built PowerMaps.Secants (5.6s)
+✔ [8981/9002] Built PowerMaps.Names (3.8s)
+✔ [8982/9002] Built PowerMaps.RightProfiles (4.8s)
+✔ [8983/9002] Built PowerMaps.LeftProfiles (4.0s)
+ℹ [8984/9002] Built PowerMaps.RightCount (4.0s)
+info: PowerMaps/RightCount.lean:41:0: 'MarkerColumns.rightCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8985/9002] Built PowerMaps.LeftCount (5.4s)
+info: PowerMaps/LeftCount.lean:83:0: 'MarkerColumns.leftCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8986/9002] Built PowerMaps.LineSizes (5.7s)
+info: PowerMaps/LineSizes.lean:77:0: 'MarkerColumns.bySize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8987/9002] Built PowerMaps.ClosedCount (4.1s)
+info: PowerMaps/ClosedCount.lean:49:0: 'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8988/9002] Built PowerMaps.Histogram (5.0s)
+✔ [8989/9002] Built PowerMaps.LogFactorial (5.1s)
+✔ [8990/9002] Built PowerMaps.AxisMass (4.9s)
+✔ [8991/9002] Built PowerMaps.LogJ (4.0s)
+✔ [8992/9002] Built PowerMaps.LogPack (4.2s)
+✔ [8993/9002] Built PowerMaps.Pencil (5.1s)
+✔ [8994/9002] Built PowerMaps.LogXY (4.4s)
+✔ [8995/9002] Built PowerMaps.Degrees (4.2s)
+✔ [8996/9002] Built PowerMaps.Expansion (4.2s)
+✔ [8997/9002] Built PowerMaps.DegreeFormula (4.5s)
+✔ [8998/9002] Built PowerMaps.Growth (4.8s)
+✔ [8999/9002] Built PowerMaps.Individual (4.7s)
+ℹ [9000/9002] Built PowerMaps.Audit.Statements (222s)
+info: PowerMaps/Audit/Statements.lean:78:0: structure MarkerRigidity.Laws (F : Type) [Zero F] [Add F] [Sub F] [Mul F] : Prop
+number of parameters: 5
+fields:
+  MarkerRigidity.Laws.add_zero : ∀ (x : F), x + 0 = x
+  MarkerRigidity.Laws.zero_add : ∀ (x : F), 0 + x = x
+  MarkerRigidity.Laws.assoc : ∀ (x y z : F), x + y + z = x + (y + z)
+  MarkerRigidity.Laws.add_sub : ∀ (x y z : F), x + y - z = x + (y - z)
+  MarkerRigidity.Laws.sub_add : ∀ (x y z : F), x - y + z = x + (z - y)
+  MarkerRigidity.Laws.cancel : ∀ (x y : F), x + y - x = y
+  MarkerRigidity.Laws.undo : ∀ (x y : F), x - y + y = x
+  MarkerRigidity.Laws.distribute : ∀ (a x y : F), a * (x + y) = a * x + a * y
+  MarkerRigidity.Laws.mul_zero : ∀ (a : F), a * 0 = 0
+  MarkerRigidity.Laws.zero_mul : ∀ (a : F), 0 * a = 0
+  MarkerRigidity.Laws.sub_ne : ∀ (x y : F), x ≠ y → x - y ≠ 0
+  MarkerRigidity.Laws.solve : ∀ (u v : F), u ≠ 0 → ∃ a, a * u = v
+  MarkerRigidity.Laws.cyclic : ∀ (u : F), u ≠ 0 → ∀ (P : F → Prop), P 0 → (∀ (x : F), P x → P (x + u)) → ∀ (x : F), P x
+constructor:
+  MarkerRigidity.Laws.mk {F : Type} [Zero F] [Add F] [Sub F] [Mul F] (add_zero : ∀ (x : F), x + 0 = x)
+    (zero_add : ∀ (x : F), 0 + x = x) (assoc : ∀ (x y z : F), x + y + z = x + (y + z))
+    (add_sub : ∀ (x y z : F), x + y - z = x + (y - z)) (sub_add : ∀ (x y z : F), x - y + z = x + (z - y))
+    (cancel : ∀ (x y : F), x + y - x = y) (undo : ∀ (x y : F), x - y + y = x)
+    (distribute : ∀ (a x y : F), a * (x + y) = a * x + a * y) (mul_zero : ∀ (a : F), a * 0 = 0)
+    (zero_mul : ∀ (a : F), 0 * a = 0) (sub_ne : ∀ (x y : F), x ≠ y → x - y ≠ 0)
+    (solve : ∀ (u v : F), u ≠ 0 → ∃ a, a * u = v)
+    (cyclic : ∀ (u : F), u ≠ 0 → ∀ (P : F → Prop), P 0 → (∀ (x : F), P x → P (x + u)) → ∀ (x : F), P x) :
+    MarkerRigidity.Laws F
+info: PowerMaps/Audit/Statements.lean:79:0: MarkerRigidity.affine {F : Type} [Zero F] [Add F] [Sub F] [Mul F] (L : MarkerRigidity.Laws F) (D : F → Prop)
+  (f g h : F → F) (matching : ∀ (i d : F), D d → g (i + d) = f i + h d) (d e : F) (hd : D d) (he : D e) (hne : d ≠ e)
+  (himage : h d ≠ h e) : ∃ a c, a ≠ 0 ∧ (∀ (x : F), g x = g 0 + a * x) ∧ ∀ (x : F), D x → h x = c + a * x
+info: PowerMaps/Audit/Statements.lean:80:0: MarkerRigidity.seven (a c : Fin 7) :
+  a ≠ 0 → ¬(MarkerRigidity.inE c = true ∧ MarkerRigidity.inE (c + a) = true ∧ MarkerRigidity.inE (c + a + a) = true)
+info: PowerMaps/Audit/Statements.lean:81:0: MarkerRigidity.noMatchingSeven (f g h : Fin 7 → Fin 7)
+  (matching : ∀ (i d : Fin 7), d = 0 ∨ d = 1 ∨ d = 2 → g (i + d) = f i + h d) (distinct : h 1 ≠ h 0)
+  (images : MarkerRigidity.inE (h 0) = true ∧ MarkerRigidity.inE (h 1) = true ∧ MarkerRigidity.inE (h 2) = true) : False
+info: PowerMaps/Audit/Statements.lean:82:0: MarkerColumns.classification {q : ℕ} [Fact (Nat.Prime q)] {D E : Set (ZMod q)} {K : Type} [Field K] {p : ℕ} [CharP K p]
+  [Fintype ↑E] (hq : 3 < q) (small : Fintype.card ↑E < q) (d e : ↑D) (ne : d ≠ e) (cop : p.Coprime q) {χ : ZMod q → K}
+  (faith : ∀ (x : ZMod q), χ x = 1 ↔ x = 0) {φ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel D K)}
+  {ψ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel E K)} (act : MarkerColumns.Acts χ φ)
+  (act' : MarkerColumns.Acts χ ψ) :
+  Nonempty
+      (PowerIncidence.Witness (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q)
+        (MarkerColumns.Kernel E K ⋊[ψ] MarkerColumns.Normal q) p q) ↔
+    Nonempty
+      (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q ≃* MarkerColumns.Kernel E K ⋊[ψ] MarkerColumns.Normal q)
+info: PowerMaps/Audit/Statements.lean:83:0: MarkerColumns.fraction {D : Set (ZMod 7)} {K : Type} [Field K] [Fintype K] [CharP K 2] [Fintype ↑D]
+  (m : Fintype.card ↑D = 3) {χ : ZMod 7 → K} (faith : ∀ (x : ZMod 7), χ x = 1 ↔ x = 0)
+  {φ : MarkerColumns.Normal 7 →* MulAut (MarkerColumns.Kernel D K)} (act : MarkerColumns.Acts χ φ) :
+  0 < Nat.card (Twists.All (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal 7)) ∧
+    Nat.card (Twists.All (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal 7)) * 3 ^ (2 * Fintype.card K ^ 10) ≤
+      Nat.card (Twists.Pair (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal 7))
+info: PowerMaps/Audit/Statements.lean:84:0: Reconstruction.twoPowers {A B A' B' : Type} [CommGroup A] [CommGroup B] [CommGroup A'] [CommGroup B']
+  (φ : B →* MulAut A) (ψ : B' →* MulAut A') [Fintype A] [Fintype B] [Fintype A'] [Fintype B']
+  (ma : Fintype.card A = Fintype.card A') (nb : Fintype.card B = Fintype.card B')
+  (cop : (Fintype.card A).Coprime (Fintype.card B)) (f : A ⋊[φ] B ≃ A' ⋊[ψ] B')
+  (u : ∀ (x : A ⋊[φ] B), f (x ^ Primary.rad (Fintype.card A)) = f x ^ Primary.rad (Fintype.card A))
+  (v : ∀ (x : A ⋊[φ] B), f (x ^ Primary.rad (Fintype.card B)) = f x ^ Primary.rad (Fintype.card B)) :
+  ∃ g, ∀ (x : A ⋊[φ] B) (t : ℤ), g (x ^ t) = g x ^ t
+info: PowerMaps/Audit/Statements.lean:85:0: TreeTests.powerRankComplement {A I : Type} [Fintype I] [DecidableEq I] [Fintype A] {B B' : I → Type}
+  [(i : I) → CommGroup (B i)] [(i : I) → CommGroup (B' i)] [(i : I) → Fintype (B i)] [(i : I) → Fintype (B' i)]
+  [(i : I) → DecidableEq (B i)] [(i : I) → DecidableEq (B' i)] (p w N D R : I → ℕ) (V : ℕ)
+  (prime : ∀ (i : I), Nat.Prime (p i)) (inj : Function.Injective p) (decomp : ∀ (i : I), V = p i * w i)
+  (cop : ∀ (i : I), (p i).Coprime (w i)) (P : ∀ (i : I), IsPGroup (p i) (B i)) (P' : ∀ (i : I), IsPGroup (p i) (B' i))
+  (c : (i : I) → B i → Set A) (d : (i : I) → B' i → Set A) (stab : ∀ (i : I), TreeTests.Stable (c i))
+  (stab' : ∀ (i : I), TreeTests.Stable (d i)) (high : ∀ (i : I), TreeTests.degree (B i) (p i) ≤ D i)
+  (high' : ∀ (i : I), TreeTests.degree (B' i) (p i) ≤ D i) (kill : ∀ (i : I) (x : B i), x ^ p i ^ (N i + 1) = 1)
+  (kill' : ∀ (i : I) (x : B' i), x ^ p i ^ (N i + 1) = 1) (size : ∀ (i : I), Fintype.card (B i) = Fintype.card (B' i))
+  (r1 : ∀ (i : I), TreeTests.powerRank (B i) (p i) ≤ R i) (r2 : ∀ (i : I), TreeTests.powerRank (B' i) (p i) ≤ R i)
+  (height : ∀ (i : I), 0 < R i ∨ N i + 1 ≤ 1)
+  (tests :
+    ∀ (i : I) (t u : TreeTests.Test (Set A)),
+      TreeTests.thin (R i) (Nat.log (p i) (D i)) (N i + 1) t →
+        TreeTests.shape u = TreeTests.shape t →
+          (TreeTests.contains V (TreeTests.combined c) 1 u).toNat.factorization (p i) =
+            (TreeTests.contains V (TreeTests.combined d) 1 u).toNat.factorization (p i)) :
+  ∃ f,
+    (∀ (x : (i : I) → B i) (n : ℤ), f (x ^ n) = f x ^ n) ∧
+      ∀ (x : (i : I) → B i), TreeTests.combined c x = TreeTests.combined d (f x)
+info: PowerMaps/Audit/Statements.lean:86:0: TreeTests.thinVertices {A : Type} {r w k : ℕ} {t : TreeTests.Test (Set A)} (ht : TreeTests.thin r w k t) :
+  TreeTests.edges (TreeTests.shape t) ≤ ∑ i ∈ Finset.range k, r ^ i
+info: PowerMaps/Audit/Statements.lean:87:0: Single.individual {G H : Type} [Group G] [Group H] {p q : ℕ} [Finite G] [Finite H] [pr : Fact (Nat.Prime p)]
+  [qr : Fact (Nat.Prime q)] (cop : p.Coprime q) (a : ∀ (x : G), x ^ (p * q) = 1) (b : ∀ (x : H), x ^ (p * q) = 1)
+  (left : Single.Hist G H p q) (right : Single.Hist G H q p) (n : ℤ) : ∃ e, ∀ (x : G), e (x ^ n) = e x ^ n
+info: PowerMaps/Audit/Statements.lean:88:0: MarkerColumns.closedCount {q p : ℕ} [Fact (Nat.Prime q)] [Fact (Nat.Prime p)] {K : Type} [Field K] [Fintype K]
+  [CharP K p] {D E : Set (ZMod q)} {χ : ZMod q → K} {φ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel D K)}
+  {ψ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel E K)} (cop : p.Coprime q)
+  (faith : ∀ (x : ZMod q), χ x = 1 ↔ x = 0) (a : MarkerColumns.Acts χ φ) (b : MarkerColumns.Acts χ ψ) [Fintype ↑E]
+  [Fintype (MarkerColumns.Col E)] (big : 3 < q) (small : Fintype.card ↑E < q) (d e : ↑D) (ne : d ≠ e) (r s : ↑E)
+  (diff : r ≠ s) (u : (ZMod p)ˣ) (v : (ZMod q)ˣ) (hu : ↑q = ↑u) (hv : ↑p = ↑v) :
+  Nat.card
+        (GraphCount.Full (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q)
+          (MarkerColumns.Kernel E K ⋊[ψ] MarkerColumns.Normal q) {↑p, ↑q}) =
+      2 * q * Nat.card (RowCount.Transport D E) *
+        MarkerColumns.XY q (Fintype.card ↑E) (Fintype.card K) (orderOf u) (orderOf v) ∧
+    Nat.card
+        (GraphCount.Full (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q)
+          (MarkerColumns.Kernel E K ⋊[ψ] MarkerColumns.Normal q) Set.univ) =
+      2 * q * Nat.card (RowCount.Transport D E) * MarkerColumns.XY q (Fintype.card ↑E) (Fintype.card K) (p - 1) (q - 1)
+info: PowerMaps/Audit/Statements.lean:89:0: MarkerColumns.leftHist {q : ℕ} [Fact (Nat.Prime q)] {D : Set (ZMod q)} (u v : ↑D) (ne : u ≠ v) [Fintype ↑D]
+  [Fintype (MarkerColumns.Col D)] {p : ℕ} [Fact (Nat.Prime p)] {K : Type} [Field K] [Fintype K] [CharP K p]
+  {χ : ZMod q → K} {φ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel D K)}
+  [Finite (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q)] (cop : p.Coprime q)
+  (faith : ∀ (x : ZMod q), χ x = 1 ↔ x = 0) (a : MarkerColumns.Acts χ φ) (t : ℕ × ℕ) :
+  Nat.card { x // Single.profile q x = t } = MarkerColumns.histL p q (Fintype.card ↑D) (Fintype.card K) t
+info: PowerMaps/Audit/Statements.lean:90:0: MarkerColumns.rightHist {q : ℕ} [Fact (Nat.Prime q)] {D : Set (ZMod q)} (u v : ↑D) (ne : u ≠ v) [Fintype ↑D]
+  [Fintype (MarkerColumns.Col D)] {p : ℕ} [Fact (Nat.Prime p)] {K : Type} [Field K] [Fintype K] [CharP K p]
+  {χ : ZMod q → K} {φ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel D K)}
+  [Finite (MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q)] (cop : p.Coprime q)
+  (faith : ∀ (x : ZMod q), χ x = 1 ↔ x = 0) (a : MarkerColumns.Acts χ φ) (t : ℕ × ℕ) :
+  Nat.card { x // Single.profile p x = t } = MarkerColumns.histR q (Fintype.card ↑D) (Fintype.card K) t
+info: PowerMaps/Audit/Statements.lean:91:0: MarkerColumns.markerIndividual {q p : ℕ} [Fact (Nat.Prime q)] [Fact (Nat.Prime p)] {K : Type} [Field K] [Fintype K]
+  [CharP K p] {D E : Set (ZMod q)} {χ : ZMod q → K} {φ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel D K)}
+  {ψ : MarkerColumns.Normal q →* MulAut (MarkerColumns.Kernel E K)} (cop : p.Coprime q)
+  (faith : ∀ (x : ZMod q), χ x = 1 ↔ x = 0) (a : MarkerColumns.Acts χ φ) (b : MarkerColumns.Acts χ ψ) [Fintype ↑D]
+  [Fintype ↑E] (u v : ↑D) (r s : ↑E) (ne : u ≠ v) (diff : r ≠ s) (eq : Fintype.card ↑D = Fintype.card ↑E) (n : ℤ) :
+  ∃ e, ∀ (x : MarkerColumns.Kernel D K ⋊[φ] MarkerColumns.Normal q), e (x ^ n) = e x ^ n
+info: PowerMaps/Audit/Statements.lean:92:0: MarkerColumns.logXY {q m Q i j : ℕ} (hq : 3 ≤ q) (hm : 3 ≤ m) (lt : m < q) (hQ : 2 ≤ Q) (hi : 0 < i) (hj : 0 < j) :
+  |Real.log ↑(MarkerColumns.XY q m Q i j) - MarkerColumns.lead q m Q i j| ≤
+    ↑(MarkerColumns.budget q m) *
+      (↑(q * Q ^ (MarkerColumns.dimM q m - 2)) *
+        MarkerColumns.scale ((q + MarkerColumns.coeff q + 1) * Q ^ MarkerColumns.dimM q m))
+info: PowerMaps/Audit/Statements.lean:93:0: MarkerColumns.expansion {q m i j k l : ℕ} (hq : 3 ≤ q) (hm : 3 ≤ m) (lt : m < q) (hi : 0 < i) (hj : 0 < j) (hk : 0 < k)
+  (hl : 0 < l) :
+  (fun Q =>
+      Real.log ↑(MarkerColumns.XY q m Q i j) - Real.log ↑(MarkerColumns.XY q m Q k l) -
+        ((1 / ↑i - 1 / ↑k) * MarkerColumns.entropy ↑(Q ^ MarkerColumns.dimM q m) +
+          (1 / ↑j - 1 / ↑l) *
+            MarkerColumns.entropy ↑(MarkerColumns.coeff q * Q ^ MarkerColumns.dimM q m))) =O[Filter.atTop]
+    fun Q => ↑Q ^ (MarkerColumns.dimM q m - 2) * Real.log ↑Q
+info: PowerMaps/Audit/Statements.lean:94:0: MarkerColumns.growth {q m i j k l : ℕ} (hq : 3 ≤ q) (hm : 3 ≤ m) (lt : m < q) (hi : 0 < i) (hj : 0 < j) (hk : 0 < k)
+  (hl : 0 < l) (positive : 0 < 1 / ↑i - 1 / ↑k + (1 / ↑j - 1 / ↑l) * ↑(MarkerColumns.coeff q)) :
+  (fun Q => Real.log ↑(MarkerColumns.XY q m Q i j) - Real.log ↑(MarkerColumns.XY q m Q k l)) =Θ[Filter.atTop] fun Q =>
+    ↑(q ^ 3 * Q ^ MarkerColumns.dimM q m) * Real.log ↑(q ^ 3 * Q ^ MarkerColumns.dimM q m)
+info: PowerMaps/Audit/Statements.lean:95:0: MarkerColumns.equalProducts {i j k l : ℕ} (a : 1 / ↑i - 1 / ↑k = 0) (b : 1 / ↑j - 1 / ↑l = 0) (q m Q : ℕ) :
+  MarkerColumns.XY q m Q i j = MarkerColumns.XY q m Q k l
+ℹ [9001/9002] Built PowerMaps (8.5s)
+info: PowerMaps.lean:3:0: 'MarkerRigidity.affine' does not depend on any axioms
+info: PowerMaps.lean:4:0: 'MarkerRigidity.seven' depends on axioms: [propext]
+info: PowerMaps.lean:5:0: 'MarkerRigidity.noMatchingSeven' depends on axioms: [propext, Quot.sound]
+info: PowerMaps.lean:6:0: 'MarkerColumns.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:7:0: 'MarkerColumns.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:8:0: 'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:9:0: 'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:10:0: 'TreeTests.thinVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:11:0: 'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:12:0: 'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:13:0: 'MarkerColumns.leftHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:14:0: 'MarkerColumns.rightHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:15:0: 'MarkerColumns.markerIndividual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:16:0: 'MarkerColumns.logXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:17:0: 'MarkerColumns.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:18:0: 'MarkerColumns.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerMaps.lean:19:0: 'MarkerColumns.equalProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9002 jobs).
+== 7. check all 17 named results and their axiom dependencies ==
+2026-12-17T22:35:01Z
+'MarkerRigidity.affine' does not depend on any axioms
+'MarkerRigidity.seven' depends on axioms: [propext]
+'MarkerRigidity.noMatchingSeven' depends on axioms: [propext, Quot.sound]
+'MarkerColumns.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reconstruction.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.powerRankComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTests.thinVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.closedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.leftHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.rightHist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.markerIndividual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.logXY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkerColumns.equalProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+17 statements checked against the standard axiom allowlist
+== 8. kernel replay of all modules including audit and root ==
+2026-12-17T22:35:06Z
+replaying PowerMaps
+replaying PowerMaps.Abundance
+replaying PowerMaps.Signatures
+replaying PowerMaps.LogXY
+replaying PowerMaps.PrimeMarkers
+replaying PowerMaps.AffineIso
+replaying PowerMaps.TreeRecovery
+replaying PowerMaps.TreeTests
+replaying PowerMaps.LogFactorial
+replaying PowerMaps.Names
+replaying PowerMaps.ProfileProduct
+replaying PowerMaps.OrbitCounts
+replaying PowerMaps.CyclicLayers
+replaying PowerMaps.Extend
+replaying PowerMaps.PowerRank
+replaying PowerMaps.Containment
+replaying PowerMaps.Uniform
+replaying PowerMaps.RankMeet
+replaying PowerMaps.Reconstruction
+replaying PowerMaps.MarkerFibres
+replaying PowerMaps.PowerWidth
+replaying PowerMaps.Orient
+replaying PowerMaps.MatchAxes
+replaying PowerMaps.WholeCount
+replaying PowerMaps.RecoverColors
+replaying PowerMaps.PowerIncidence
+replaying PowerMaps.PowerOrbits
+replaying PowerMaps.ClosedCount
+replaying PowerMaps.SylowParts
+replaying PowerMaps.FreeCount
+replaying PowerMaps.WitnessPair
+replaying PowerMaps.Pencil
+replaying PowerMaps.Lines
+replaying PowerMaps.MarkerColumns
+replaying PowerMaps.Audit.Statements
+replaying PowerMaps.Moments
+replaying PowerMaps.IntersectionCounts
+replaying PowerMaps.Gamma
+replaying PowerMaps.GradedMatch
+replaying PowerMaps.LeftProfiles
+replaying PowerMaps.Degrees
+replaying PowerMaps.Bounded
+replaying PowerMaps.Primary
+replaying PowerMaps.Histogram
+replaying PowerMaps.LogJ
+replaying PowerMaps.LiftTrees
+replaying PowerMaps.Complement
+replaying PowerMaps.FreeMatch
+replaying PowerMaps.OnePower
+replaying PowerMaps.LeftCount
+replaying PowerMaps.DegreeFormula
+replaying PowerMaps.Individual
+replaying PowerMaps.Separation
+replaying PowerMaps.Fibres
+replaying PowerMaps.Growth
+replaying PowerMaps.SignatureCount
+replaying PowerMaps.Splitting
+replaying PowerMaps.Secants
+replaying PowerMaps.Expansion
+replaying PowerMaps.LineSizes
+replaying PowerMaps.TorsionIso
+replaying PowerMaps.Breadth
+replaying PowerMaps.RowCount
+replaying PowerMaps.GraphCount
+replaying PowerMaps.ClassProduct
+replaying PowerMaps.TwoPowers
+replaying PowerMaps.AxisMass
+replaying PowerMaps.MarkerRigidity
+replaying PowerMaps.PrimaryTrees
+replaying PowerMaps.RightProfiles
+replaying PowerMaps.LogPack
+replaying PowerMaps.Narrow
+replaying PowerMaps.QuotientCount
+replaying PowerMaps.DiagonalReduction
+replaying PowerMaps.RightCount
+replaying PowerMaps.Realize
+replaying PowerMaps.TreeSize
+replaying PowerMaps.Twists
+leanchecker: OK (78 modules)
+2026-12-17T22:36:43Z
+== done: all checks passed ==
+time: sysctl kern.clockrate: Operation not permitted
