@@ -513,4 +513,3 @@ replaying PowerMaps.Twists
 leanchecker: OK (78 modules)
 2026-12-17T22:36:43Z
 == done: all checks passed ==
-time: sysctl kern.clockrate: Operation not permitted

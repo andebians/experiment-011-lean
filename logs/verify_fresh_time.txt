@@ -2,6 +2,7 @@ Clean project build and replay (seconds, Darwin arm64, four Lean threads)
       547.02 real       326.10 user       663.31 sys
 Dependencies and prebuilt Mathlib were available locally.
 An overlapping build affected elapsed time. The timing utility could not access memory statistics.
+time: sysctl kern.clockrate: Operation not permitted
 The full script reached its success marker. See verify_fresh.log.
 
 Standalone repeat using SKIP_CACHE=1 ./verify.sh with compiled modules (seconds)
