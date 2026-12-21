@@ -1,0 +1,7 @@
+12 exhaustive tests on single classes passed
+8 exhaustive tests of full group maps passed
+q=7, Q=8, D=[0, 1, 2]: incidence factor=28, classes=70/53, pair periods=1/3, all periods=1/6
+q=7, Q=8, D=[0, 1, 3]: incidence factor=42, classes=70/53, pair periods=1/3, all periods=1/6
+q=7, Q=29, D=[0, 1, 2]: incidence factor=28, classes=70/53, pair periods=7/1, all periods=28/6
+q=7, Q=29, D=[0, 1, 3]: incidence factor=42, classes=70/53, pair periods=7/1, all periods=28/6
+100 exact checks of the class ratio and bound passed

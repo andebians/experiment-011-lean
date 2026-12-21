@@ -1,0 +1,1 @@
+row-preserving matching counts: [[14, 0], [0, 21]]

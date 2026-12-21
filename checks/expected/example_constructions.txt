@@ -1,0 +1,6 @@
+r = 3: 272 path counts agree on the two sides
+r = 3: fork with leaves marked {1,2} and {3,4}: 81 and 243
+r = 3: affine maps with a nontrivial permutation of the labels: 8 ; with the identity permutation: 0
+r = 2: |Y| = 32  |T| = 8  dim D = 2  dim(D & ker A) = 1  choices per leaf = [4, 4]
+r = 2: formula 32  direct count 32
+OK

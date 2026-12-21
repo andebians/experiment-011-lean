@@ -17,3 +17,11 @@ import PowerMaps.Audit.Statements
 #print axioms MarkerColumns.expansion
 #print axioms MarkerColumns.growth
 #print axioms MarkerColumns.equalProducts
+#print axioms IntersectionCounts.lower
+#print axioms IntersectionCounts.allCounts
+#print axioms TreeTests.complement
+#print axioms TreeTests.breadth
+#print axioms TreeTests.rankComplement
+#print axioms RowCount.count
+#print axioms MarkerColumns.groupToAffine
+#print axioms MarkerColumns.affineToGroup

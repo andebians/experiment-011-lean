@@ -1,0 +1,1392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}\newtheorem{question}[theorem]{Question}
+\emergencystretch=3em
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\simpair}{\sim_5^{(2)}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\dt}{.\allowbreak}
+\title{Reconstruction from two power maps in finite groups\\[4pt]
+\large Coprime abelian factors, affine classification and exact witness counts}
+\author{Andreas Bernhard\thanks{Prepared with AI assistance; see the statement at the end. Section~\ref{evidence} lists which results are checked in Lean~4 and which are proved in the text only.}}
+\date{Version 2, 21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When does a bijection between two finite groups that respects two power maps
+guarantee a bijection that respects all of them? Let $G=A\rtimes B$ and
+$H=A'\rtimes B'$ have abelian factors with $|A|=|A'|$, $|B|=|B'|$ and
+$\gcd(|A|,|B|)=1$, and let $U$ and $V$ be the products of the distinct primes
+dividing $|A|$ and $|B|$. We prove that if one bijection intertwines
+$x\mapsto x^U$ and $x\mapsto x^V$, then some bijection, possibly a different
+one, intertwines $x\mapsto x^t$ for every integer $t$. The proof reconstructs
+the complement from counts of rooted trees constrained by fixed subgroups. At a
+prime $r$ the branching needed is at most the larger rank of the $r$-th power
+images of the two Sylow $r$-subgroups. For prescribed labels this bound is best
+possible as a function of the rank, for each rank at all sufficiently large
+primes. For complements of exponent four, paths suffice.
+
+We also study a family of groups of exponent $pq$ with elementary abelian Sylow
+subgroups, indexed by the $m$-subsets of $\F_q$. Each single power map has the
+same functional digraph throughout the family, but a common bijection for the
+exponents $p$ and $q$ exists exactly when the subsets are affinely equivalent.
+In that case we count the bijections respecting these two powers and those
+respecting all powers. For fixed $p,q,m$, as the field size tends to infinity
+through admissible values, the ratio $R$ of the second number to the first is
+either identically $1$ or satisfies $\log(1/R)=\Theta(|G|\log|G|)$.
+
+Lean~4 checks the two-power theorem, the branching upper bound, the affine
+classification, both counts and the estimates behind the ratio. The other results,
+among them the lower bounds, the exponent-four theorem and the case of unmatched
+factor orders, are proved in the text only.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+For an integer $t$ write $P_t(x)=x^t$. A bijection $f:G\to H$ of finite groups
+\emph{intertwines} $P_t$ if $f(x^t)=f(x)^t$ for all $x\in G$, that is, if $f$ is an
+isomorphism between the functional digraphs of $P_t$ on $G$ and on $H$. We call $f$ a
+\emph{witness} for a set of exponents if it intertwines $P_t$ for every $t$ in the set.
+Following Fernandes, Qureshi, Reis and Ribas \cite[Definition~1.5]{FQRR}, write
+\begin{itemize}
+\item $G\sim_1H$ if $G\cong H$;
+\item $G\sim_2H$ if one bijection is a witness for all integers $t$;
+\item $G\sim_5H$ if for every $t$ there is a witness for $\{t\}$, which may depend on $t$.
+\end{itemize}
+By \cite[Theorem~1.7]{FQRR}, $G\sim_2H$ holds if and only if the undirected power graphs of $G$
+and $H$ are isomorphic; one step of this equivalence is due to Cameron \cite{Cam}. So
+Theorem~\ref{main} below says that, for the groups considered there, one bijection respecting two
+suitable powers forces isomorphic power graphs.
+
+Problem~6.1 of \cite{FQRR} asks whether $\sim_5$ and $\sim_2$ differ. They do. A pair of
+order $4374$ is given in \cite[Theorem~1.3]{omega}, and a pair of order $288$, together with
+infinite families, in \cite{four}. For the functional digraphs of single power maps on
+abelian and some nonabelian groups see \cite{QR}.
+
+We study an intermediate condition. Write $G\simpair H$ if for every pair $\{s,t\}$ of
+integers there is a witness for $\{s,t\}$, which may depend on the pair. Then
+$\sim_2$ implies $\simpair$, which implies $\sim_5$. We do not know whether $\simpair$ always implies
+$\sim_2$. A positive result under a uniform commutation hypothesis, for exponents
+with three distinct prime factors, is proved in \cite{ten}. Here we treat split extensions
+with coprime abelian factors.
+
+\subsection{Results}
+For a positive integer $n$ let $\rad(n)$ be the product of its distinct prime divisors, with
+$\rad(1)=1$.
+
+\begin{theorem}\label{main}
+Let $G=A\rtimes B$ and $H=A'\rtimes B'$ be finite groups in which all four factors are
+abelian, $|A|=|A'|$, $|B|=|B'|$ and $\gcd(|A|,|B|)=1$. Put $U=\rad(|A|)$ and $V=\rad(|B|)$.
+If some bijection $G\to H$ is a witness for $\{U,V\}$, then some bijection $G\to H$ is a
+witness for all integers.
+\end{theorem}
+
+The second bijection need not be the first, and nothing is assumed about how the first one
+acts on the chosen complements. Let $\mathcal C$ be the class of finite groups that admit a
+semidirect decomposition with abelian factors of coprime orders. On $\mathcal C$ the relations
+satisfy
+\begin{equation}\label{hierarchy}
+ \sim_1\ \subsetneq\ \sim_2\ =\ \simpair\ \subsetneq\ \sim_5 ,
+\end{equation}
+even if the decompositions of the two groups are not matched in advance
+(Corollary~\ref{unmatched} and Section~\ref{hier}).
+
+The remaining results make the two halves of this statement quantitative.
+\begin{itemize}
+\item \emph{How much information about the complement is used?} The proof of
+Theorem~\ref{main} compares counts of tree-shaped configurations. For a prime $r$ dividing
+$|B|$, trees whose nonroot vertices have at most $a'$ children suffice, where $a'$ is the
+larger rank of the $r$-th power images of the two Sylow $r$-subgroups
+(Theorem~\ref{imagebound}). For prescribed labels this is optimal as a function of $a'$
+(Theorem~\ref{sharp}), although at exponent four paths always suffice
+(Theorem~\ref{binarypaths}). Separately, a proposed correspondence of the complements can be
+tested on intersections of logarithmically many fixed subgroups (Corollary~\ref{logtest}).
+\item \emph{How much is lost by testing one power at a time?} In an explicit family of groups
+with elementary abelian Sylow subgroups, single power maps see nothing, while the pair
+$\{p,q\}$ recognises the isomorphism type (Theorem~\ref{markers}). We count all witnesses for
+$\{p,q\}$ and for $\Z$ (Proposition~\ref{counts}) and compare the two numbers
+(Proposition~\ref{ratio}).
+\end{itemize}
+
+\subsection{Relation to earlier work}
+Theorem~\ref{main} and Corollary~\ref{unmatched} first appeared in a research note of the
+author's project \cite{hall}, and the marker construction with three markers in a companion
+note \cite{sylow}. The present paper supersedes these notes. Compared with them it adds the formal proof of
+Theorem~\ref{main}, the bounds of Sections~\ref{bounds} and~\ref{width}, the affine
+classification for arbitrary marker sets and the exact counts.
+
+Two other results of the author are closest. If the acting factors are cyclic, equality of the multisets of element
+orders already implies $\sim_2$ \cite[Theorem~4(i)]{four}. This is a weaker hypothesis than that of
+Theorem~\ref{main}, which treats arbitrary abelian factors. For groups with a common squarefree exponent, $\sim_2$
+is characterised by the graph of commuting elements of different prime orders
+\cite[Lemma~1]{ten}. This gives the implication from (a) to (d) in Theorem~\ref{markers}(ii) directly, and
+Section~\ref{counting} refines it to an exact count.
+
+We do not claim the first
+separation of $\sim_5$ from $\sim_2$, and we know of no exhaustive literature search that
+would support a priority claim for the other results.
+
+That counts of homomorphisms from trees determine a rooted or coloured structure is a
+familiar principle. For graphs, equality of all tree homomorphism counts is equivalent to
+indistinguishability by colour refinement \cite{DGR}; see also \cite{Dv}. For
+graphs, trees of any fixed maximal degree are strictly weaker than all trees
+\cite[Theorem~1.3]{GRS}. There is no contradiction with Theorem~\ref{imagebound}: our bound
+depends on the group, and the constraints are subgroups. The three combinatorial tools that we
+borrow (short intersections of subgroups, minimum trades, linear truncation) are attributed
+where they are used.
+
+\subsection{What is checked by computer}
+Table~\ref{tab:evidence} separates three kinds of evidence. ``Text'' is a complete proof in
+this paper. ``Lean'' means that a formal statement with the content described in
+Section~\ref{evidence} is proved in Lean~4. ``Finite check'' is a computation on particular
+groups that no proof uses. No formalisation covers the paper as a whole.
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}p{0.50\textwidth}p{0.06\textwidth}p{0.18\textwidth}p{0.15\textwidth}@{}}
+\toprule
+Statement & Text & Lean & Finite check\\
+\midrule
+Theorem~\ref{main}, matched orders & yes & yes & one group\\
+Corollary~\ref{unmatched}, unmatched orders & yes & no & no\\
+Proposition~\ref{criterion}, intersection criterion & yes & no & one example\\
+Lemma~\ref{trade}, binary rows & yes & yes & no\\
+Corollary~\ref{logtest}, logarithmic test & yes & numerical part & one example\\
+Proposition~\ref{prelim} & yes & yes & six groups\\
+Lemma~\ref{meet}, Theorem~\ref{rankbound}, rank bound & yes & yes & no\\
+Theorem~\ref{imagebound}, image-rank bound & yes & yes & three groups\\
+Theorem~\ref{sharp}, Corollary~\ref{smallrank}, lower bounds and pure products & yes & no & small ranks\\
+Theorem~\ref{binarypaths}, exponent four & yes & no & three groups\\
+Lemma~\ref{single}, single powers & yes & yes & no\\
+Theorem~\ref{markers}, marker family & yes & yes & $q\le13$\\
+Corollary~\ref{burnside}, number of classes & yes & no & $q\le23$\\
+Propositions~\ref{matchings} and~\ref{counts}, exact counts & yes & yes & $q=7$\\
+Proposition~\ref{ratio}, asymptotics & yes & for the products & four values\\
+Relations~\eqref{hierarchy} & yes & no & orders $147$, $605$\\
+\bottomrule
+\end{tabular}
+\caption{Kinds of evidence. Section~\ref{evidence} gives the Lean names and states where a
+formal statement differs from the text.}\label{tab:evidence}
+\end{table}
+
+\paragraph{Conventions.}
+All groups are finite. We write the abelian factors $A$, $B$ additively, so that $P_t$ acts on
+them as multiplication by $t$. For an abelian group $X$ let $X[t]$ be the set of elements killed
+by $t$. The rank $\rk X$ of an abelian $r$-group $X$ is $\dim_{\F_r}X[r]$. A rooted tree has
+its edges directed from child to parent; the height is the largest depth of a vertex, and the
+root has depth $0$.
+
+\section{Proof of Theorem~\ref{main}}
+The two powers give access to $A$ and to the set of elements of order dividing $|B|$, but $V$
+moves all primary parts of $B$ at once, and each element of $B$ has many conjugates in $G$. The
+proof first removes the multiplicities caused by conjugation (Section~\ref{lifts}), then separates
+the primes (Section~\ref{primes}), decodes the cyclic subgroups of $B$ (Section~\ref{decode})
+and finally replaces the bijection of the kernels by a group isomorphism
+(Section~\ref{kernel}).
+
+\subsection{Coordinates}\label{coordinates}
+For $b\in B$ write $F_b=C_A(b)$ for the subgroup of $A$ fixed by $b$. Since $\ord(b)$ is
+invertible on $A$, averaging over $\langle b\rangle$ defines a projection $e_b$ of $A$ onto
+$F_b$. Its kernel is $(1-b)A$, because the average kills all differences $a-ba$ and is the
+identity modulo such differences. Hence every element of $G$ has unique coordinates
+\begin{equation}\label{coord}
+ [b,u,c]=((1-b)u+c,\,b),\qquad u\in A/F_b,\quad c\in F_b .
+\end{equation}
+This element is the conjugate of $(c,b)$ by $(u,0)$, and $c$ commutes with $b$. Therefore
+\begin{equation}\label{powers}
+ [b,u,c]^t=[tb,\;u\bmod F_{tb},\;tc]\qquad(t\in\Z),
+\end{equation}
+where $F_b\subseteq F_{tb}$ makes the reduction meaningful.
+
+Some power $V^N$ is $0$ modulo $|B|$ and $1$ modulo $|A|$: take for $N$ a sufficiently large
+multiple of the order of $V$ modulo $|A|$. By \eqref{powers} the $N$-th iterate of $P_V$ sends
+$[b,u,c]$ to $(c,0)$. Likewise some iterate of $P_U$ sends $[b,u,c]$ to $[b,u,0]$. A witness $f$
+for $\{U,V\}$ commutes with these iterates, so it induces bijections of their images. The first
+image is $A$. We obtain
+\begin{itemize}
+\item a bijection $\alpha:A\to A'$ with $\alpha(Ux)=U\alpha(x)$, and $\alpha(0)=0$ since a power
+of $U$ is $0$ modulo $|A|$;
+\item a bijection between the sets $E=\{[b,u,0]\}$ and $E'=\{[b',u',0]\}$ that intertwines
+$P_V$.
+\end{itemize}
+The subgroup $F_b$ is the set of all first components $c$ that occur together with the second
+component $[b,u,0]$. Hence, if $[b,u,0]$ corresponds to $[b',u',0]$, then
+$\alpha(F_b)=F'_{b'}$. We call $F_b$ the \emph{colour} of $b$ and of $[b,u,0]$. It is regarded as a
+subset of $A$, and target colours are pulled back along $\alpha$. The bijection $E\to E'$
+preserves colours. We do not use that a pulled back colour is a subgroup of $A$.
+
+\subsection{Counts in the complement}\label{lifts}
+Fix a finite rooted tree. An \emph{assignment} in $E$ sends the root to the identity and each
+vertex to an element of $E$ such that the image of every child has as its $V$-th power the image
+of its parent. Images may coincide, and nonroot vertices may be sent to the identity.
+Assignments in $B$ are defined in the same way with multiplication by $V$. For each vertex $i$
+prescribe a colour $X_i\subseteq A$. By Section~\ref{coordinates} the numbers of assignments with
+these exact colours agree for $E$ and $E'$.
+
+Projecting $[b,u,0]$ to $b$ maps assignments in $E$ to assignments in $B$ with the same colours.
+Above an assignment $(b_i)$ in $B$ there are exactly
+\[
+ \prod_{i\to j}\frac{|X_j|}{|X_i|}
+\]
+assignments in $E$, where $i\to j$ runs over the edges. Indeed $F_{b_i}\subseteq F_{b_j}$ along
+an edge, every fibre of $A/F_{b_i}\to A/F_{b_j}$ has $|F_{b_j}|/|F_{b_i}|$ elements, and the choices
+at different children are independent. The factor is positive and depends only on the colours,
+and $\alpha$ preserves the sizes of the colours. Dividing by it shows that the numbers of
+assignments with prescribed exact colours agree for $B$ and $B'$.
+
+\subsection{Separating the primes}\label{primes}
+Now prescribe containments instead of exact colours. Given subsets $S_i\subseteq A$, require
+$S_i\subseteq F_{b_i}$. Summing over all exact colours containing $S_i$ shows that these counts
+also agree. The condition says that $b_i$ lies in the pointwise stabiliser $C_B(S_i)$. So the
+assignments with containment constraints form a subgroup of a direct power of the abelian group
+$B$. For a prime $r$ dividing $|B|$, the $r$-part of its order is the number of assignments with
+values in the Sylow subgroup $B_r$, since a tuple has $r$-power order exactly when all its
+entries do. Hence the counts with containment constraints agree for $B_r$ and $B'_r$.
+
+Let $C_r((S_i))$ be the number of assignments in $B_r$ with containments $S_i\subseteq F_{b_i}$, and
+let $N_r((X_i))$ be the number with exact colours $F_{b_i}=X_i$. Expanding at each vertex the
+indicator that no element of $A\setminus X_i$ belongs to the colour gives
+\begin{equation}\label{incexc}
+ N_r((X_i))=\sum_{X_i\subseteq S_i\subseteq A\ \forall i}
+ (-1)^{\sum_i|S_i\setminus X_i|}\,C_r((S_i)).
+\end{equation}
+So the exact counts agree as well. The order of the two steps matters. The $r$-parts are taken of
+the positive numbers in the containment counts, never of an alternating sum.
+
+\paragraph{Removing the loop at the root.}
+On $B_r$ multiplication by $V$ is nilpotent and only $0$ is periodic. Omitting the loop at $0$
+turns $B_r$ into a rooted tree $T_r$ whose vertices carry colours. We first count the
+assignments in which no nonroot vertex is sent to $0$. For a set $J$ of nonroot vertices, let
+$K$ consist of the root, of $J$ and of all ancestors of vertices in $J$. If all vertices of $J$
+are sent to $0$, then so are those of $K$. The number of such assignments is $0$ if a colour
+prescribed on $K$ differs from the root colour $A$. Otherwise it is the exact count for the tree
+obtained by contracting $K$ to the root. Summing over $J$ with sign $(-1)^{|J|}$ gives the
+number of assignments with all nonroot images nonzero. In these the depth of a vertex equals the
+depth of its image, so they are the colour-preserving homomorphisms of rooted trees into $T_r$.
+
+\paragraph{From homomorphisms to isomorphisms.}
+Such homomorphism counts determine the numbers of injective homomorphisms, by induction on the
+size of the source. Given a homomorphism, partition the source vertices by equality of images.
+Each class has constant depth and colour, and the parents of the vertices of a nonroot class lie
+in one class. Conversely a partition with these properties defines a quotient tree, and the
+homomorphisms inducing this partition correspond to the injective homomorphisms from the
+quotient. Subtracting the contributions of all partitions with a nontrivial class, whose
+quotients are smaller, gives the injective count. Take the source to be $T_r$ itself. The identity
+is injective, so there is an injective homomorphism from $T_r$ to the corresponding tree $T'_r$ of
+$B'_r$. The trees have the same number of vertices because $|B|=|B'|$, so it is an isomorphism.
+
+\subsection{Decoding the cyclic subgroups of the complement}\label{decode}
+Fix $r$ and write $V=rw$, so that $w$ is prime to $r$. On elements of order $r^h$ let
+$x\mapsto w^hx$. This permutation of $B_r$ preserves the cyclic subgroup generated by $x$ and
+therefore its colour, and it carries multiplication by $V$ to multiplication by $r$, since
+$w^{h-1}(rwx)=r(w^hx)$. So we may use multiplication by $r$ as the parent map.
+
+\paragraph{The tree of cyclic subgroups.}
+Colours are constant on the generators of a cyclic subgroup. Let $C=\langle x\rangle$ and let
+$D\supset C$ be cyclic with $[D:C]=r$. The children of $x$ that generate $D$ are the generators
+$d$ of $D$ with $rd=x$. There are $r$ of them if $x\ne0$ and $r-1$ if $x=0$. Multiplication by a
+unit maps any one to any other and preserves colours, so their coloured subtrees are isomorphic.
+Attach to each cyclic subgroup a \emph{record}, namely its colour together with the multiset of
+the records of its immediate cyclic overgroups. The records can be read off from the coloured
+tree, starting at the leaves. Among the children of $x$, group equal decoded records, and divide
+the multiplicities by $r$ if $x\neq0$ and by $r-1$ if $x=0$. Hence the trivial subgroups of $B_r$
+and $B'_r$ have equal records. A nontrivial cyclic subgroup $D$ has the unique parent $rD$, so
+matching equal records recursively gives a bijection $C\mapsto C'$ between the cyclic subgroups
+that preserves inclusions of index $r$, orders and colours.
+
+\paragraph{Compatible generators.}
+Put $g_{0}=0$. If $C=rD$ and $g_C$ has been chosen, choose a generator $g_D$ of $D$ with
+$rg_D=g_C$. This is possible because the generators of $D$ map onto those of $C$ under
+multiplication by $r$. Do the same on the target, and define
+\[
+ \beta_r(a\,g_D)=a\,g'_{D'}\qquad(r\nmid a).
+\]
+This is well defined because $D$ and $D'$ have the same order. It is bijective, preserves
+colours, and commutes with units and with multiplication by $r$, hence with every integer.
+Since the elements of $B$ are the sums of their primary components, the maps $\beta_r$ combine to
+a bijection $\beta:B\to B'$ commuting with all integers. It satisfies
+\begin{equation}\label{beta}
+ \alpha(F_b)=F'_{\beta(b)}\qquad(b\in B),
+\end{equation}
+because each primary component of $b$ is a multiple of $b$, so that $F_b$ is the intersection of
+the fixed subgroups of these components.
+
+\subsection{Replacing the bijection of the kernels}\label{kernel}
+Since $B$ is abelian, the projections $e_b$ on $A$ commute. Splitting $A$ successively by $e_b$ and
+$1-e_b$ gives a direct sum of subgroups $A_T$, indexed by the subsets $T\subseteq B$, such that
+$e_b$ is the identity on $A_T$ for $b\in T$ and zero for $b\notin T$. For $S\subseteq B$ put
+$I_S=\bigcap_{b\in S}F_b$, with $I_\emptyset=A$. Then
+\begin{equation}\label{split}
+ I_S=\bigoplus_{T\supseteq S}A_T .
+\end{equation}
+On the target use the index $\beta(T)$. By \eqref{beta}, $\alpha(I_S)=I'_{\beta(S)}$. Since
+$\alpha$ commutes with $U$ and fixes $0$, it follows that $|I_S[U^h]|=|I'_{\beta(S)}[U^h]|$ for all
+$h\ge0$. By \eqref{split} these numbers are products of the numbers $|A_T[U^h]|$ over
+$T\supseteq S$. Dividing successively, starting with $S=B$, gives
+$|A_T[U^h]|=|A'_{\beta(T)}[U^h]|$ for all $T$ and $h$.
+
+For a prime $s$ dividing $|A|$ let the cyclic factors of the $s$-part of $A_T$ have orders
+$s^{a_1},s^{a_2},\dots$. The $s$-adic valuation of $|A_T[U^h]|$ is $\sum_j\min(h,a_j)$, and its
+successive differences count the factors with $a_j\ge h$. So $A_T\cong A'_{\beta(T)}$. The direct sum of
+such isomorphisms is an isomorphism $\gamma:A\to A'$ with $\gamma(F_b)=F'_{\beta(b)}$ for all
+$b\in B$. Hence
+\begin{equation}\label{final}
+ [b,u,c]\longmapsto[\beta(b),\gamma(u),\gamma(c)]
+\end{equation}
+is a well-defined bijection $G\to H$, and \eqref{powers} shows that it intertwines $P_t$ for every
+integer $t$, including negative $t$ and $t=0$. This proves Theorem~\ref{main}.\qed
+
+\section{Unmatched factor orders}
+\begin{corollary}\label{unmatched}
+Let $G,H\in\mathcal C$, with no relation assumed between their decompositions. If
+$G\simpair H$, then $G\sim_2H$.
+\end{corollary}
+\begin{proof}
+Write $G=A\rtimes B$. If a Sylow subgroup of $B$ acts trivially on $A$, it is central in $G$, and
+we move it into the kernel. The new kernel is again abelian and normal, and the orders of the
+factors remain coprime. After all such moves, the primes dividing $|A|$ are exactly those whose
+Sylow subgroup in $G$ is normal. Indeed, a Sylow subgroup of $A$ is characteristic in $A$. And
+if a nontrivial Sylow subgroup of $B$ were normal in $G$, it would commute with the normal
+subgroup $A$ of coprime order, contrary to the reduction. Do the same for $H$.
+
+The hypothesis implies $|G|=|H|$. Let $s^a$ be the full power of a prime $s$ in $|G|$. The set of
+solutions of $x^{s^a}=1$ is the union of the Sylow $s$-subgroups, so the Sylow $s$-subgroup is
+normal if and only if there are exactly $s^a$ solutions. Take a witness $f$ for the pair
+$\{|G|,s^a\}$. Since $P_{|G|}$ is constant with value $1$, we get $f(1)=1$, so $f$ maps the
+solutions in $G$ onto those in $H$. Hence the same primes have normal Sylow subgroups in $G$ and
+in $H$, and the reduced factors have matching orders. A witness for the corresponding pair
+$\{U,V\}$ exists by hypothesis, and Theorem~\ref{main} applies.
+\end{proof}
+
+\section{Testing a proposed correspondence of the complements}\label{intersect}
+Keep the hypotheses of Theorem~\ref{main} on the factors, and let $I_S$, $S\subseteq B$, be as in
+\eqref{split}. For the target write $I'_{S'}$. Put
+\[
+ d=\Omega(|A|),\qquad e=\max_{p\mid|A|}v_p(|A|),
+\]
+where $\Omega$ counts prime factors with multiplicity, and $e=0$ if $A$ is trivial.
+
+\begin{proposition}\label{criterion}
+There is a witness $G\to H$ for all integers if and only if there is a bijection $\beta:B\to B'$
+commuting with multiplication by every integer such that
+\begin{equation}\label{tests}
+ |I_S[U^h]|=|I'_{\beta(S)}[U^h]|\qquad(|S|\le d,\ 1\le h\le e).
+\end{equation}
+\end{proposition}
+The sets $S$ include $\emptyset$. If $A$ is elementary abelian of order $p^d$, the condition
+compares the dimensions of intersections of at most $d$ fixed spaces. The bijection $\beta$ need
+not be additive.
+\begin{proof}
+Suppose a witness for all integers exists. It is a witness for $\{U,V\}$, and the proof of
+Theorem~\ref{main} constructs from it $\alpha$ and $\beta$ satisfying \eqref{beta}. As in
+Section~\ref{kernel}, \eqref{tests} follows for all $S$ and $h$.
+
+Conversely, let $S\subseteq B$. Starting with $A$, intersect successively with subgroups $F_b$,
+$b\in S$, that strictly shrink the current subgroup, until none does. Each step lowers $\Omega$ of
+the order by at least one. So $I_T=I_S$ for some $T\subseteq S$ with $|T|\le d$, and
+\[
+ |I_S[U^h]|=\min_{T\subseteq S,\ |T|\le d}|I_T[U^h]| .
+\]
+The same formula holds on the target, possibly with other minimising sets. Hence \eqref{tests}
+holds for all $S\subseteq B$. For $h>e$ nothing new is tested, since no cyclic factor of a Sylow
+$p$-subgroup of $A$ or $A'$ has order greater than $p^e$. The argument of Section~\ref{kernel} now
+gives $\gamma$, and \eqref{final} is the required witness.
+\end{proof}
+
+\begin{example}[single subgroups are not enough]\label{signs}
+Let $A=\F_3^2$ and let $B=C_2^3$ have basis $e_1,e_2,e_3$, where $e_1$ and $e_2$ change the sign
+of the first and second coordinate and $e_3$ acts trivially. Let $\beta$ exchange $e_2$ and
+$e_1+e_3$ and fix the other elements. It commutes with all integers and preserves all $|F_b|$, since
+both exchanged elements fix a line. But $F_{e_1}\cap F_{e_2}=0$, whereas
+$F_{\beta(e_1)}\cap F_{\beta(e_2)}=F_{e_1}$ has three elements. So this $\beta$ fails, although the
+identity satisfies \eqref{tests}.
+\end{example}
+
+The bound $d$ can be replaced by a logarithmic one. The combinatorial input is the known minimum
+volume $2^k$ of a nonempty $[k]$-trade; see \cite{trades}. We include a proof that allows
+repeated rows.
+
+\begin{lemma}\label{trade}
+Consider lists of binary rows with a common finite set of columns. For a set $S$ of columns let
+$c(S)$ be the number of rows, counted with repetition, that are equal to one on all of $S$. If two
+lists have equal counts for all $|S|\le k$, including $S=\emptyset$, but not for all $S$, then
+each list has at least $2^k$ rows.
+\end{lemma}
+\begin{proof}
+For $k=0$ the lists have the same length, which is positive because they differ. Let $k>0$,
+choose a distinguishing set $S$ of least size, and let $i\in S$. Split each list by the entry in
+column $i$. The count of a set $T$ in the part with entry one is $c(T\cup\{i\})$, and in the part
+with entry zero it is $c(T)-c(T\cup\{i\})$. So corresponding parts agree for $|T|\le k-1$. The
+parts with entry one disagree on $S\setminus\{i\}$. The counts of $S\setminus\{i\}$ in the full
+lists agree by minimality, so the parts with entry zero disagree there as well. By induction each of
+the four parts has at least $2^{k-1}$ rows.
+\end{proof}
+
+\begin{corollary}\label{logtest}
+In Proposition~\ref{criterion} it suffices to test \eqref{tests} for $|S|\le k$, where
+\[
+ k=\min\{j\ge0:2^j>R_A\},\qquad R_A=\max_{p\mid|A|}\dim_{\F_p}A[p],
+\]
+and $R_A=0$ if $A$ is trivial.
+\end{corollary}
+\begin{proof}
+Fix $\beta$ and use $B$ as set of columns. Split both kernels as in \eqref{split}, with target
+summands indexed through $\beta$. For a prime $p\mid|A|$ and $1\le h\le e$ decompose the $p$-parts
+of the summands $A_T$ into cyclic factors, and for each factor of order at least $p^h$ take one row,
+the indicator of $T$. Each factor contributes one dimension to $A[p]$, so there are at most
+$R_A$ rows. The number of rows equal to one on $S$ is
+\[
+ v_p(|I_S[U^h]|)-v_p(|I_S[U^{h-1}]|),
+\]
+because $\min(h,a)-\min(h-1,a)$ is one if $a\ge h$ and zero otherwise. If the tests agree for
+$|S|\le k$, these numbers agree for $|S|\le k$. Since the list for $A$ has fewer than $2^k$
+rows, Lemma~\ref{trade} gives agreement for all $S$. Summing over $h$ and combining the primes
+recovers all sizes in \eqref{tests}.
+\end{proof}
+For an elementary abelian kernel of rank $100$ the bound is $7$ instead of $100$. For rank $2$ it
+is $2$, and Example~\ref{signs} shows that $1$ would not do. We do not know whether the bound is
+sharp for the rows that arise from group actions. The bound limits the tests for one
+$\beta$; it says nothing about the number of candidates $\beta$.
+
+\section{Upper bounds for the branching}\label{bounds}
+We now ask which trees are needed to reconstruct the complement. Identify the colours of $B$ and
+$B'$ through $\alpha$ as in Section~\ref{coordinates}. A \emph{test} is a finite rooted tree with a
+subset $S_i\subseteq A$, called a \emph{mark}, at each vertex $i$. Its \emph{value} on $B$ is the
+number of assignments with $S_i\subseteq F_{b_i}$, as in Section~\ref{primes}. The root is sent to
+$0$, the loop at $0$ is allowed, and images may coincide. A mark may be empty. Several marks at
+one vertex can be replaced by their union, so marks cost neither vertices nor edges.
+
+Fix a prime $r$ dividing $|B|=|B'|$ and let $P,P'$ be the Sylow $r$-subgroups of $B,B'$. Let
+$r^h$, $h\ge1$, be the larger of their exponents. Write $V=rw$ with $r\nmid w$, and put
+\[
+ D=\max(|P[r]|,|P'[r]|),\qquad b_0=\frac{D-1}{r-1},\qquad b_1=\frac Dr .
+\]
+
+\begin{proposition}\label{prelim}
+A colour-preserving bijection $B\to B'$ commuting with all integers exists if, for each prime
+$r\mid|B|$, the $r$-parts of the values on $B$ and $B'$ agree for all tests of the following
+shape. The height is at most $h$, the root has at most one child, vertices at depth one have at
+most $b_0$ children, and deeper vertices have at most $b_1$ children. Each such test has at most
+$2+b_0\sum_{i=0}^{h-2}b_1^i$ vertices, where the sum is $0$ for $h=1$. If $P$ and $P'$ are
+cyclic, paths suffice.
+\end{proposition}
+\begin{proof}
+By Section~\ref{primes} the $r$-part of a value is the value on $P$, and inclusion and exclusion
+at the vertices give the counts with exact colours without changing the tree. Every nonempty
+fibre of multiplication by $V$ on $P$ has $|P[r]|$ elements. As in Section~\ref{decode}, group
+the children of a vertex $x$, without the loop, by the cyclic subgroup they generate. Each group
+has $r-1$ members if $x=0$ and $r$ members otherwise. Multiplication by a unit permutes $P$,
+preserves the colours and commutes with the parent map, so the members of one group have equal
+values for all tests.
+
+At a vertex $x$ and for $k\ge0$ consider the \emph{profile} of level $k$. It consists of the
+indicators of the colour of $x$ and the values, with root sent to $x$, of all tests of height at
+most $k$ in which the root has one child and all other vertices have at most $b_1$ children.
+Suppose that two vertices, one on each side and both different from $0$, have equal profiles of
+level $k\ge1$. Take $j\le b_1$ entries of the profiles of level $k-1$, glue the corresponding
+tests at their roots, and attach the result to a new root by an edge. The value of the new test at
+$x$ is the sum over the children $y$ of $x$ of the product of the $j$ entries at $y$. So all
+moments of degree at most $b_1$ of the multiset of profiles of the children agree; degree zero
+counts the children. Divide all multiplicities by $r$. The reduced multisets have at
+most $b_1$ elements, and their moments of degree at most $b_1$ agree. These moments determine
+them. To see this, choose a rational linear form that separates the finitely many profiles
+involved, expand its powers, and apply Newton's identities. So the children can be matched with
+equal profiles of level $k-1$.
+
+At the root the hypothesis allows $b_0$ factors at the child. The children of $0$ include $0$
+itself. Its contribution is a product of values with root sent to $0$, which are known because
+$b_1\le b_0$, and we subtract it. The remaining multiplicities are divisible by $r-1$, and
+the reduced multisets have at most $b_0$ elements. The same argument matches the children of the
+roots with equal profiles of level $h-1$. Continuing downwards gives a colour-preserving
+isomorphism of the trees $P$ and $P'$, because no element has depth greater than $h$. By
+Section~\ref{decode} it yields a bijection $P\to P'$ commuting with all integers, and the
+product over $r$ is the required bijection. If $P,P'$ are cyclic, then $D=r$ and $b_0=b_1=1$.
+\end{proof}
+
+\subsection{From generators to the rank}
+The next lemma is elementary. In lattice terms, the subgroup lattice of an abelian $r$-group of
+rank $d$ has breadth $d$; compare \cite[Lemma~1]{Free} for breadth in modular
+lattices. The argument by socles also occurs in the determination of the Helly dimension of
+finite abelian $p$-groups in \cite[Lemma~2.2]{DS}, where cosets are considered and one more
+member is needed.
+
+\begin{lemma}\label{meet}
+Let $P$ be a finite abelian $r$-group of rank $d$. The intersection of a finite family of
+subgroups of $P$ is already the intersection of at most $d$ of its members.
+\end{lemma}
+\begin{proof}
+Let $L$ be the quotient of $P$ by the total intersection. Then
+$|L[r]|=[L:rL]\le[P:rP]=r^d$. Start with $L[r]$ and intersect with members of the image family that
+strictly reduce the current subgroup, as long as it is nontrivial. Each step divides the order by
+at least $r$, so at most $d$ members are used. Their intersection in $L$ meets $L[r]$ trivially
+and is therefore trivial.
+\end{proof}
+
+\begin{theorem}\label{rankbound}
+In Proposition~\ref{prelim} both $b_0$ and $b_1$ can be replaced by $a=\log_rD$, the larger rank
+of $P$ and $P'$. Tests with at most $1+\sum_{i=0}^{h-1}a^i$ vertices suffice.
+\end{theorem}
+\begin{proof}
+Work with values on $P$ and $P'$. For a test $t$ let $t_P(x)$ be its value on $P$ with the root
+sent to $x$. All assignments, with variable root, form a subgroup, and evaluation at the root is a
+homomorphism. So $t_P$ is a positive constant times the indicator function of a subgroup, its
+\emph{support}. In particular
+\begin{equation}\label{max}
+ 0\le t_P(x)\le t_P(0).
+\end{equation}
+Call a test \emph{narrow} if every nonroot vertex has at most $a$ children. Assume that the values at
+$0$ agree for all narrow tests of height at most $h$ whose root has at most one child.
+
+\emph{Claim.} For every test $t$ of height at most $h$ that consists of a mark at the root, or of
+a root with empty mark and one child, there are a narrow test $u$ of the same kind, of no greater
+height, and a rational $\lambda>0$ such that
+\begin{equation}\label{dom}
+ t_P=\lambda u_P,\qquad t_{P'}\le\lambda u_{P'}\quad\text{pointwise}.
+\end{equation}
+For a mark take $u=t$. Otherwise the part of $t$ above the child $y$ of the root is glued from
+factors $t_1,\dots,t_m$, which are the mark at $y$ and the branches at $y$. By induction on the
+height there are narrow $u_i$ and $\lambda_i$ satisfying \eqref{dom}. Multiplying gives
+\eqref{dom} for the products. By Lemma~\ref{meet} there is a set $I$ of at most $a$ indices such
+that the supports of the $(u_i)_P$, $i\in I$, have the same intersection as all supports. Put
+$\mu=\prod_{i\notin I}(u_i)_P(0)$. Then $\prod_i(u_i)_P=\mu\prod_{i\in I}(u_i)_P$. By assumption
+$(u_i)_P(0)=(u_i)_{P'}(0)$, so \eqref{max} on $P'$ gives
+$\prod_i(u_i)_{P'}\le\mu\prod_{i\in I}(u_i)_{P'}$. Let $u$ be the test in which the child $y$ carries
+the factors $u_i$, $i\in I$. Summing over all children $y$ of $x$ proves the claim with
+$\lambda=\mu\prod_i\lambda_i$.
+
+Evaluating \eqref{dom} at $0$ gives $t_{P'}(0)\le\lambda u_{P'}(0)=\lambda u_P(0)=t_P(0)$.
+Exchanging $P$ and $P'$ gives the reverse inequality, possibly with another $u$. Hence the values
+agree for all tests in Proposition~\ref{prelim}. A narrow test whose root has one child has at
+most $1+1+a+\dots+a^{h-1}$ vertices.
+\end{proof}
+
+For $r=3$, rank four and $h=3$ the widths $b_0=40$ and $b_1=27$ are replaced by $4$, and
+the bound for the number of vertices drops from $1122$ to $22$. The proof uses that the constraints
+are subgroups. It does not apply to arbitrary colourings that are constant on the generators of
+cyclic subgroups.
+
+\subsection{Only the power image matters}
+\begin{theorem}\label{imagebound}
+In Theorem~\ref{rankbound} the width $a$ can be replaced by
+\[
+ a'=\max\{\rk(rP),\rk(rP')\}.
+\]
+It suffices to use tests of height at most $h$ in which the root has at most one child and every
+other vertex has at most $a'$ children. They have at most $1+\sum_{i=0}^{h-1}(a')^i$ vertices,
+where $0^0=1$.
+\end{theorem}
+\begin{proof}
+If $a'=0$, both groups are elementary abelian, $h=1$, and there is nothing to prove. Let $a'>0$.
+We repeat the proof of Theorem~\ref{rankbound} with narrow now meaning width at most $a'$, and
+change only the choice of $I$. Let $K=rP$. If a factor $u_i$ is a branch, its value at $y$ vanishes unless $y$ is
+a multiple of $V=rw$, so its support is contained in $K$. The support of a mark need not be.
+
+If at most $a'$ of the factors are branches, keep all factors. Otherwise restrict \emph{all}
+supports to $K$ and use Lemma~\ref{meet} in $K$ to select at most $a'$ factors whose supports have the same
+intersection in $K$ as all of them. If no branch was selected, add one. This does not change the
+intersection in $K$. Now at least one selected factor is a branch, so outside $K$ both the full
+product and the selected product vanish, and the two products are proportional on all of $P$. At
+most $a'$ of the selected factors are branches, since the added branch is the only one if it was
+added. The remaining argument is unchanged.
+\end{proof}
+
+The number $a'$ is the number of cyclic factors of order at least $r^2$. For $C_9\times C_3^3$ the
+rank is $4$ but $a'=1$, so paths suffice.
+
+\begin{example}[one path instead of a fork]\label{exbranch}
+Let $r=3$ and $P=C_9\times C_3$ with elements $(z,t)$. Then $K=3P=\{(3j,0)\}$ has order $3$ and
+$a'=1$, while $a=2$ and $D=9$. The bounds for the number of vertices in
+Proposition~\ref{prelim} and Theorems~\ref{rankbound} and~\ref{imagebound} are $6$, $4$ and $3$.
+Consider the subgroups
+\[
+ M=\{z=0\},\qquad S_1=\{t=0\},\qquad S_2=\{z\equiv0\bmod 3\}.
+\]
+They are kernels of characters, hence pointwise stabilisers for an action of $P$ on three copies
+of $\F_{19}$.
+
+\emph{(a)} Take a root, one child $x$ with empty mark, and two leaves above $x$ with marks $S_1$ and $S_2$.
+The branch to $S_1$ has the value $3$ for every $x\in K$ and $0$ otherwise. The branch to $S_2$ has the value $9$ at
+$x=0$ and $0$ otherwise. So the fork has $27$ assignments. The intersection of the supports is
+$\{0\}$, and the second branch alone has this support. The path to $S_2$ has $9$
+assignments, and $27=3\cdot9$, where $3$ is the value of the omitted branch at $0$.
+
+\emph{(b)} Now let $x$ carry the mark $M$ and let both leaves carry $S_1$. The support of the mark
+meets $K$ in $0$, so Lemma~\ref{meet} may select the mark alone. But $M$ is not contained in $K$.
+With both branches there are $9$ assignments, with one branch $3$, and with none also $3$, since then
+$x$ may be any $(0,t)$. The correct reduction is $9=3\cdot3$. Dropping both branches would predict
+$3\cdot3\cdot3=27$. This is why the proof keeps one branch.
+\end{example}
+
+\section{How much branching is necessary?}\label{width}
+Fix the labelling of the colours. In this section we also admit arbitrary labelled subgroups as constraints. So
+suppose that a set of labels is given and that each label stands for a subgroup of $P$ and a subgroup of $P'$. A mark is a set of
+labels, and an assignment satisfies it if the element at the vertex lies in all the subgroups named by
+the mark. For pointwise stabilisers the labels are the elements of $A$. The value of a test is again the
+number of assignments. The \emph{width} of a test is the largest number of children
+of a nonroot vertex. A width $k$ is \emph{sufficient} for a class of pairs $(P,P')$ with common
+labels if equal values on all tests of width at most $k$ imply equal values on all tests. In this
+section tests may have any height and any number of children at the root.
+
+\begin{theorem}\label{sharp}
+Let $a\ge1$.
+\begin{enumerate}
+\item[(i)] For pairs of abelian $r$-groups whose power images have rank at most $a$, width $a$ is
+sufficient.
+\item[(ii)] If the constraints may be arbitrary subgroups with common labels, no smaller width is
+sufficient, for any prime $r$.
+\item[(iii)] If the constraints are pointwise stabilisers of actions on abelian groups of order
+prime to $r$, no smaller width is sufficient for all sufficiently large primes $r$, depending on
+$a$. This is already so for $P=P'=(C_{r^2})^a\times C_r$.
+\item[(iv)] For $P=P'=(C_{r^2})^a$ and pointwise stabilisers as in \textup{(iii)}, width $\max(1,a-1)$ is sufficient for
+every prime $r$, and no smaller width is sufficient for all sufficiently large $r$.
+\end{enumerate}
+\end{theorem}
+
+These statements concern the comparison of two complements with prescribed labels. They do not
+bound the number of exponents needed for the groups $G$ and $H$, and they do not exclude that
+another labelling matches the two sides; see Example~\ref{exlower}.
+
+Statement (i) follows from the proof of Theorem~\ref{imagebound}. The comparison \eqref{dom} uses only that the
+elements satisfying a mark form a subgroup, so it applies to arbitrary labelled subgroups, to
+tests of any height, and without an assumption on $|P|$ and $|P'|$. Evaluated at $0$ in both directions it shows that the values agree for all
+tests whose root has at most one child, and the value of any test is a product of such values over the children of
+its root and the mark there. For (ii)--(iv) we use
+additive notation. By Section~\ref{decode} we may take multiplication by $r$ as parent map. In
+the groups below $r^2P=0$.
+
+\paragraph{Reduction to one root child.}
+In an assignment every vertex with a grandchild is sent to $r^2P=0$, where it satisfies all marks,
+and all its ancestors are sent to $0$. Cutting the tree at these vertices writes the value of a test
+as a product of values of tests of height at most two, and these factor again over the children of
+the root. So we need to consider only tests that consist of a root, one child $x$ and leaves above
+$x$, or of a root and one child.
+
+\begin{proof}[Proof of \textup{(ii)}]
+Let $P=(C_{r^2})^a\times E$, where $E$ is elementary abelian with at least $a$ elements. Write its
+elements as $(z,t)$ and let $\bar z=z\bmod r\in\F_r^a$. Choose distinct
+$\lambda_1,\dots,\lambda_a\in E$. For linear forms $w_1,\dots,w_a,f$ on $\F_r^a$ let the label $i$
+stand for the subgroup
+\[
+ \{(z,t):w_i(\bar z)=0,\ t=\lambda_if(\bar z)\}.
+\]
+Let $e_i$ be the coordinate forms. On the first side take $w_i=e_i$ for all $i$ and
+$f=e_1+\dots+e_a$. On the second side take $w_i=e_i$ for $i<a$, $w_a=e_1+\dots+e_{a-1}$ and
+$f=e_a$. On both sides the forms of any proper subset of the $w_i$ are independent and remain so
+when $f$ is adjoined. All $w_i$ together have rank $a$ on the first side and $a-1$ on the second.
+Together with $f$ they have rank $a$ on both.
+
+On $P[r]$, where $\bar z=0$, a nonempty mark means $t=0$ on both sides, so tests of height one do
+not distinguish the sides. If there is at least one leaf, the child has the form $x=(rz,0)$ and
+satisfies all marks. Above it, a leaf has $r^a$ choices for its first component with fixed $\bar z$.
+An unmarked leaf has $|E|$ choices for $t$. A marked leaf has one choice for $t$ and imposes
+$w_i(\bar z)=0$ for the labels $i$ it carries, and also $f(\bar z)=0$ if it carries two or more
+labels. The value of the test depends only on the rank of the conditions on $\bar z$. With fewer
+than $a$ leaves, either some label does not occur, or some leaf carries two labels and $f=0$ is
+imposed. In both cases the ranks on the two sides agree. With $a$ leaves carrying the labels
+$1,\dots,a$ separately, the ranks are $a$ and $a-1$, and the value on the second side is $r$ times
+the value on the first.
+\end{proof}
+
+For (iii) we need linear forms that behave alike on all small configurations. This is a truncation
+of a linear matroid with one prescribed loss of rank. Multiplying by a random matrix is a standard
+way to truncate \cite{LMPS}; we need the additional loss and give the short argument.
+
+\begin{lemma}\label{truncate}
+Let $U_0=\F_r^{2a}$ have the basis $u_1,\dots,u_{2a}$. Call $\{2i-1,2i\}$, $1\le i\le a$, the
+\emph{pairs}, and let $W$ be the span of $u_{2i-1}-u_{2i}$ for all $i$. For a list $\mathcal S$ of
+subsets of $\{1,\dots,2a\}$ let $L(\mathcal S)$ be the span of all $u_j-u_k$ with $j,k$ in a
+common member of $\mathcal S$. If $r>2^{2a(a-1)}+2$, there are linear maps
+$T_0,T_1:U_0\to\F_r^a$ with
+\[
+ \dim T_\nu(L(\mathcal S))=\min(a,\dim L(\mathcal S))
+ \qquad(\nu=0,1)
+\]
+for all lists $\mathcal S$ of fewer than $a$ subsets, and with $\dim T_0(W)=a$,
+$\dim T_1(W)=a-1$.
+\end{lemma}
+\begin{proof}
+A list of fewer than $a$ subsets never gives $L(\mathcal S)=W$. Indeed $u_j-u_k\in W$ with $j\ne k$ only
+if $\{j,k\}$ is a pair. So if $L(\mathcal S)\subseteq W$, each member of $\mathcal S$ contributes at most one
+dimension, and $\dim L(\mathcal S)<a=\dim W$. Padding with empty sets, we see that there are at most
+$N=2^{2a(a-1)}$ spaces $L(\mathcal S)$.
+
+If $\dim L(\mathcal S)\le a$, then $L(\mathcal S)\cap W$ is a proper subspace of $W$, since otherwise
+$L(\mathcal S)=W$. These subspaces cover at most $Nr^{a-1}<r^a$ vectors of $W$. So there is a line
+$\ell\subset W$ that meets each such $L(\mathcal S)$ only in $0$. The projection
+$U_0\to U_0/\ell$ preserves the dimension of these spaces, and spaces of dimension greater than $a$
+keep at least dimension $a$. The image of $W$ has dimension $a-1$.
+
+Now choose a linear map to $\F_r^a$ uniformly at random, on $U_0$ to obtain $T_0$, and on
+$U_0/\ell$, composed with the projection, to obtain $T_1$. On a fixed space of dimension $d$ it fails to have
+rank $\min(a,d)$ with probability at most
+\[
+ \sum_{i=0}^{\min(a,d)-1}r^{i-a}<\frac1{r-1},
+\]
+as one sees by choosing the images of $\min(a,d)$ independent vectors one after another. There are
+at most $N+1$ spaces to consider, including $W$ or its projection. Since $N+1<r-1$, a suitable
+choice exists.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iii)}]
+Let $r>2^{2a(a-1)}+2$ and take $T_0,T_1$ from Lemma~\ref{truncate}. For $\nu\in\{0,1\}$ let
+$b_j=T_\nu(u_j)\in\F_r^a$, regarded as a linear form on $\F_r^a$. Let $\F$ be a finite field that
+contains an element $\zeta$ of order $r$. Let $P=(C_{r^2})^a\times C_r$, with elements $(z,t)$, act
+on $\F^{2a}$, multiplying the $j$-th coordinate by $\zeta^{t+b_j(\bar z)}$. This gives two actions
+of $P$ on the same kernel. The pointwise stabiliser of a set of vectors consists of the $(z,t)$ with
+$t+b_j(\bar z)=0$ for all $j$ in the union $S$ of their supports, and every $S\subseteq\{1,\dots,2a\}$ occurs. We
+use $S$ as label.
+
+On $P[r]$ a nonempty mark means $t=0$ for both actions, so tests of height one do not distinguish
+them. If there are leaves, the child has the form $(rz,0)$ and satisfies all marks. A leaf marked
+with $S\ne\emptyset$ requires that the values $b_j(\bar z)$, $j\in S$, coincide, and then $t$ is
+determined. An unmarked leaf has $r$ choices for $t$. With $k\ge1$ leaves, of which $e$ are
+unmarked, and with the list $\mathcal S$ of their labels, the value is therefore
+\begin{equation}\label{forkcount}
+ r^{\,ak+e+a-\dim T_\nu(L(\mathcal S))} .
+\end{equation}
+With fewer than $a$ leaves the two actions give the same value. With $a$ leaves marked by the $a$
+pairs, $L(\mathcal S)=W$, and the value for $\nu=1$ is $r$ times the value for $\nu=0$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iv)}, lower bound]
+Let $a\ge2$. Use the forms $b_j$ of (iii) for $b=a-1$ in place of $a$, and replace the last factor $C_r$ by
+$C_{r^2}$. So $P=(C_{r^2})^{b}\times C_{r^2}$ with elements $(z,t)$, and $(z,t)$ multiplies the
+$j$-th coordinate by $\eta^{t+rb_j(\bar z)}$, where $\eta$ has order $r^2$. On
+$P[r]$ a nonempty mark means $t=0$. If some leaf is marked, then $t\equiv0\bmod r$ at this leaf, so
+the last component of the child is $0$. The leaf then satisfies the marks exactly if the values
+$b_j(\bar z)$ coincide on its label, and its last component is determined. An unmarked leaf has $r$
+choices for the last component. So \eqref{forkcount} holds with $b$ in place of $a$. If no leaf is
+marked, the value does not depend on the forms. Hence width at least $b=a-1$ is necessary for large
+$r$, and this is at least $1$.
+
+For $a=1$ compare the trivial character of $C_{r^2}$ with a character of order $r$. They
+agree on $P[r]$. A path of length two whose leaf is marked by a nonzero vector distinguishes them.
+So width $0$ is not sufficient.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iv)}, upper bound]
+For $a=1$ use (i). Let $a\ge2$ and assume equal values for all tests of width at most $a-1$. Put
+$K=P[r]=rP$, which has rank $a$. Consider a root child $x$ with mark $M$ and leaves with marks
+$S_1,\dots,S_k$. We use the same letters for the marked subgroups of $P$ on either side. A leaf
+with mark $S$ contributes to $x\in K$ the number
+\[
+ |S[r]|\cdot\mathbf1_{rS}(x),\qquad rS\subseteq S[r]\subseteq K .
+\]
+Paths of length one and two determine $|S[r]|$ and $|S|$, hence also $|rS|=|S|/|S[r]|$, on both
+sides. After division by the numbers $|S_i[r]|$ the value is
+$|M\cap K\cap\bigcap_i rS_i|$.
+
+\emph{Case 1:} $M\cap K\ne K$, or some $rS_i$ has codimension at least two in $K$. Whether this
+holds is determined by paths and is the same on both sides. In the first situation at most $a-1$ leaves
+suffice to reach the full intersection, by strict drops of the dimension. In the second, start
+with the leaf $S_i$ and add at most $a-2$ further leaves. Retain the mark $M$ and the selected
+leaves. This preserves the intersection on the chosen side and can only enlarge it on the other
+side. The reduced values agree by assumption. So the normalised value on the other side is at
+most that on the chosen side. Exchanging the sides gives equality.
+
+\emph{Case 2:} $M\supseteq K$, and every $rS_i$ is $K$ or a hyperplane of $K$. Leaves with $rS_i=K$
+contribute constants. For the others, $S_i[r]$ is either $rS_i$ or $K$, and paths tell which. If
+$S_i[r]=rS_i$, then $S_i\cap K=rS_i$, and the condition $x\in rS_i$ can be moved to the mark of $x$.
+If $S_i[r]=K$, then $|S_i|=|K|\,|rS_i|$, so $S_i$ is the full preimage of $rS_i$ under
+multiplication by $r$. Full preimages satisfy $r\bigl(\bigcap S_i\bigr)=\bigcap rS_i$. So all leaves of the
+second kind can be combined into one leaf marked by the union of their labels. The normalised value
+is that of a test of width at most one, and it agrees on both sides.
+\end{proof}
+
+\begin{corollary}\label{smallrank}
+For every odd prime $r$, the least sufficient width for pointwise stabilisers of actions as in
+Theorem~\ref{sharp}\textup{(iii)} is $2$ for $P=P'=C_{r^2}^2\times C_r$ and also for
+$P=P'=C_{r^2}^3$.
+\end{corollary}
+\begin{proof}
+The upper bounds are Theorem~\ref{sharp}(i) and~(iv). For the lower bounds use the constructions of
+(iii) with $a=2$ and of (iv) with $b=2$, with the forms
+\[
+ (b_1,b_2,b_3,b_4)=\bigl((0,0),(1,0),(0,1),(1,2)\bigr)
+ \quad\text{and}\quad
+ \bigl((0,0),(1,0),(0,1),(1,1)\bigr)
+\]
+on the two sides. Every three of the four points are affinely independent on both sides, since the
+determinants are $\pm1$ or $\pm2$. So for a single label $S$ the differences span a space of
+dimension $\min(|S|-1,2)$ for $S\neq\emptyset$ on both sides, and width one does not distinguish them. For two leaves marked $\{1,2\}$
+and $\{3,4\}$ the differences are $(1,0),(1,1)$ on the first side and $(1,0),(1,0)$ on the second.
+The dimensions are $2$ and $1$.
+\end{proof}
+
+\begin{example}[the lower bound at $r=3$]\label{exlower}
+Take $r=3$, $P=C_9^2\times C_3$ and the two sets of forms in the proof of
+Corollary~\ref{smallrank}. The kernel can be $\F_7^4$, since $\F_7$ contains a cube root of unity
+$\zeta\ne1$. With $x_1,x_2$ the residues of the first two components modulo $3$, the four coordinates
+are multiplied by $\zeta$ to the exponents
+\[
+\begin{array}{ll}
+ t,\quad t+x_1,\quad t+x_2,\quad t+x_1+2x_2 & \text{on the first side,}\\
+ t,\quad t+x_1,\quad t+x_2,\quad t+x_1+x_2 & \text{on the second side.}
+\end{array}
+\]
+Consider the root child $x=(3z_1,3z_2,0)$ with two leaves $(z_1,z_2,t)$ and $(z_1',z_2',t')$ marked by
+$\{1,2\}$ and $\{3,4\}$. The first leaf requires $x_1=0$ and $t=0$. The second requires $x_1+x_2=0$
+on the first side and $x_1=0$ on the second, and determines $t'$. Each leaf has $9$ choices once
+$(x_1,x_2)$ is fixed. So the fork has
+\[
+ 1\cdot9\cdot9=81\qquad\text{and}\qquad 3\cdot9\cdot9=243
+\]
+assignments. These are the values $3^{4+0+2-2}$ and $3^{4+0+2-1}$ of \eqref{forkcount}. All
+$272$ tests without branching (a root child with any of $16$ labels, and either no leaf or one leaf
+with any of $16$ labels) have equal values on the two sides.
+
+The example also shows the role of the labels. On the first side the differences $b_3-b_1=(0,1)$ and
+$b_4-b_2=(0,2)$ are parallel. A permutation of the four coordinates, combined with an affine map of
+$\F_3^2$, therefore carries the first set of points to the second. It lifts to an automorphism of
+$P$, so the two semidirect products are isomorphic. The two sides differ only relative to the
+prescribed labels.
+\end{example}
+
+\subsection{Exponent four}
+The lower bound of Theorem~\ref{sharp}(iii) is stated for large primes, and it fails at
+$r=2$.
+
+\begin{theorem}\label{binarypaths}
+Let $P,P'$ be abelian groups of exponent dividing four, acting on finite abelian groups of odd
+order, with a common labelling of the fixed subgroups. If the values of all paths of length at
+most two agree, then the values of all tests agree. So width one is sufficient. For every abelian group
+$P=P'$ of exponent exactly four, width zero is not sufficient.
+\end{theorem}
+\begin{proof}
+Write $T=P[2]$ and use doubling as parent map. For a mark $M$ at the child and a mark $S$ at the
+leaf, both regarded as subgroups of $P$, the paths of length one and two have the values
+\[
+ |T\cap M|,\qquad |\{y\in S:2y\in M\}|.
+\]
+With $M=P$ the second number is $|S|$. Marks are combined by intersecting the subgroups. So paths
+determine the orders of all intersections of marked subgroups, and hence equalities and inclusions among
+them.
+
+\emph{Cyclic quotients.} Every pointwise stabiliser is an intersection of pointwise stabilisers
+$R$ with $P/R$ cyclic. To see this, split the kernel by the commuting projections of
+Section~\ref{kernel}, applied to all elements of $P$. On a nonzero summand each element of $P$
+fixes everything or only $0$. So all nonzero vectors of this summand have the same stabiliser $R$, and $P/R$ acts
+faithfully and irreducibly on a minimal nonzero invariant subgroup. The endomorphisms of this
+subgroup generated by the commutative group $P/R$ form a finite commutative ring in which every
+nonzero element is invertible, because its kernel is invariant. This ring is a finite field, so $P/R$ is cyclic. The stabiliser of a set of
+vectors is the intersection of the stabilisers of their components in the summands.
+Consequently, a proper pointwise stabiliser that is not an intersection of strictly larger ones has a
+cyclic quotient, and such stabilisers generate all others under intersection. Since paths determine
+the inclusions, these generators carry the same labels on both sides.
+
+\emph{Reduction to linear algebra.} By the cutting argument after Theorem~\ref{sharp} it is enough
+to treat a root child $x$ marked $M$ with leaves marked $S_1,\dots,S_k$, $k\ge1$. Since subgroups
+are closed under doubling, $x$ lies in $M_*=M\cap\bigcap_iS_i$. Put $Y=\{y\in P:2y\in M_*\}\supseteq T$.
+Write $S_i=\bigcap_{j\in I_i}R_j$ with generators as above, and $J=\bigcup_iI_i$. For $j\in J$ we
+have $2Y\subseteq M_*\subseteq R_j$, so the image of $Y$ in the cyclic group $P/R_j$ has order at most
+two. Hence there is a linear form $a_j:Y\to\F_2$ with kernel $Y\cap R_j$. Put $b_j=a_j|_T$. Let
+$\mathcal A:\F_2^J\to\operatorname{Hom}(Y,\F_2)$ and $\mathcal B:\F_2^J\to\operatorname{Hom}(T,\F_2)$
+be the linear maps that send the $j$-th basis vector to $a_j$ and $b_j$.
+
+Paths determine the rank of $(a_j)_{j\in I}$ for every $I\subseteq J$. It is the base-two logarithm of the index
+of $Y\cap\bigcap_{j\in I}R_j$ in $Y$, and both orders are values of paths whose child is marked
+$M_*$. Likewise they determine the ranks of $(b_j)_{j\in I}$. Over $\F_2$ these ranks determine the
+kernels of $\mathcal A$ and $\mathcal B$, because the kernel is spanned by the indicator vectors of the
+minimal dependent subsets.
+
+\emph{The count.} Each $x\in M_*\cap 2P$ is $2y$ for exactly $|T|$ elements $y\in Y$. The $i$-th leaf
+has the form $y+t$ with $t\in T$, and it satisfies its mark if and only if $b_j(t)=a_j(y)$ for all
+$j\in I_i$. By duality such a $t$ exists if and only if $y$ is annihilated by
+$\mathcal A(\ker\mathcal B\cap\F_2^{I_i})$, where $\F_2^{I_i}\subseteq\F_2^J$ by extension with zeros.
+If it exists, there are $|T\cap S_i|$ choices. With
+\[
+ \mathcal D=\sum_i\bigl(\ker\mathcal B\cap\F_2^{I_i}\bigr)
+\]
+the value of the test is therefore
+\begin{equation}\label{binarycount}
+ \frac{|Y|}{|T|}\;2^{-\dim\mathcal D+\dim(\mathcal D\cap\ker\mathcal A)}\;\prod_i|T\cap S_i| .
+\end{equation}
+All terms are determined by paths.
+
+\emph{Width zero.} Let $P$ have a direct factor $C_4$. Compare the trivial action on $C_3$ with the
+action by the sign character that factors through this $C_4$ modulo $2$. They coincide on $T$, so
+tests of width zero have equal values. A path of length two whose leaf is marked by a nonzero vector
+distinguishes them.
+\end{proof}
+
+\begin{example}[formula \eqref{binarycount} at work]\label{exbinary}
+Repeat Example~\ref{exlower} with $r=2$. Let $P=C_4^2\times C_2$ act on $\F_3^4$ by signs with the
+exponents $t$, $t+x_1$, $t+x_2$, $t+x_1+x_2$, where $x_1,x_2$ are residues modulo $2$. Let
+the child be unmarked and mark two leaves by $\{1,2\}$ and $\{3,4\}$. Here
+$M_*=\{x_1=x_2=t=0\}$, so $Y=P$ has order $32$, and $|T|=8$. On $T$ all four forms are equal to $t$.
+Hence $\ker\mathcal B$ consists of the vectors of even weight and
+$\ker\mathcal A=\langle(1,1,1,1)\rangle$. The space $\mathcal D$ is spanned by $(1,1,0,0)$ and
+$(0,0,1,1)$, and $\mathcal D\cap\ker\mathcal A$ has dimension $1$. Each leaf has $|T\cap S_i|=4$ choices.
+The formula gives $\frac{32}{8}\cdot2^{-2+1}\cdot4\cdot4=32$. Directly, both leaves require $x_1=0$. So
+there are two choices for $(x_1,x_2)$ and four for each leaf, again $2\cdot4\cdot4=32$.
+
+Over $\F_2$ the four points $(0,0),(1,0),(0,1),(1,1)$ are the only affinely spanning
+quadruple of distinct points, up to order, and their sum is zero. So there is no second configuration
+that agrees on single labels and differs on the two pairs, in contrast to $r=3$.
+\end{example}
+
+\section{A marker family with elementary abelian Sylow subgroups}\label{family}
+We turn to the difference between testing the powers $p$ and $q$ together and testing them
+separately. From here on $A$ and $B$ denote the following factors.
+
+Fix a prime $q\ge7$, an integer $m$ with $3\le m<q$, and a power $Q$ of a prime $p$ with
+$q\mid Q-1$. Put $n=2q+m$. For an $m$-subset $D$ of $\F_q$, the \emph{marker set}, take the $n$
+vectors
+\[
+ X_i=(1,0,i),\qquad Y_j=(0,1,j),\qquad Z_d=(-1,1,d)\qquad(i,j\in\F_q,\ d\in D)
+\]
+in $\F_q^3$, called \emph{columns}. Let $\zeta\in\F_Q$ have order $q$. Let $b\in B=\F_q^3$ multiply
+the coordinate of $A=\F_Q^{\,n}$ belonging to the column $v$ by $\zeta^{b^{T}v}$, and put
+$G_D=A\rtimes B$. This group has order $q^3Q^n$ and exponent $pq$, and its Sylow subgroups are
+elementary abelian.
+
+\begin{theorem}\label{markers}
+Fix $p,q,Q,m$ and let $D,E$ be $m$-subsets of $\F_q$.
+\begin{enumerate}
+\item[(i)] $G_D\sim_5G_E$. That is, for every integer $t$ there is a witness for $\{t\}$.
+\item[(ii)] The following are equivalent:
+\textup{(a)} there is a witness $G_D\to G_E$ for $\{p,q\}$;
+\textup{(b)} $E=aD+c$ for some $a\in\F_q^\times$ and $c\in\F_q$;
+\textup{(c)} $G_D\cong G_E$;
+\textup{(d)} there is a witness $G_D\to G_E$ for all integers.
+\end{enumerate}
+\end{theorem}
+
+Since $\{p,q\}=\{\rad|A|,\rad|B|\}$, the implication from (a) to (d) is a case of
+Theorem~\ref{main}. The new information is the comparison with (b) and (c).
+
+\begin{example}\label{pair}
+Let $q=7$, $m=3$, $D=\{0,1,2\}$ and $E=\{0,1,3\}$. In $D$ one element is the midpoint of the other two.
+In $E$ none is, since the differences between twice an element and the sum of the other two are
+$-4$, $-1$ and $5$. This property is affinely invariant, so no bijection $G_D\to G_E$ respects both
+$P_p$ and $P_q$, although each single power map has isomorphic digraphs on the two groups. For
+$Q=8$ the groups have order $2^{51}7^3$, and for $Q=29$ the odd order $29^{17}7^3$.
+\end{example}
+
+\subsection{What a single power sees}
+For a group of exponent $pq$ with distinct primes $p,q$, let the \emph{commuting graph} be the bipartite
+graph between the elements of order $p$ and those of order $q$ in which commuting elements are
+joined.
+
+\begin{lemma}\label{single}
+Let $G$ and $H$ be finite groups of exponent dividing $pq$ with $p\ne q$ prime. If the commuting graphs of $G$ and
+$H$ have the same multiset of degrees on the side of order $p$ and the same multiset of degrees on
+the side of order $q$, then $G\sim_5H$.
+\end{lemma}
+\begin{proof}
+Every element is uniquely $x=uv$ with commuting $u,v$ such that $u^p=1$ and $v^q=1$. So the elements of
+order $pq$ correspond to the edges, and the multisets determine the numbers of elements of each
+order. Let $t$ be an integer.
+
+If $pq\mid t$, then $P_t$ is constant. If $t$ is prime to $pq$, then $P_t$ is a permutation that preserves
+orders, and an element of order $d$ lies on a cycle whose length is the multiplicative order of $t$
+modulo $d$. The digraph is then determined by the numbers of elements of order $d$.
+
+Let $p\mid t$ and $q\nmid t$. Then $x^t=v^t$. All elements with $v=1$ are sent to $1$. The elements of
+order $q$ are permuted in cycles of a common length, and the vertices of one cycle have equal degrees,
+because they generate the same subgroup. The preimages of an element $v^t$ of order $q$ are $v$ itself
+and the elements $uv$ with $u$ of order $p$ commuting with $v$. The latter are not images.
+So the digraph is determined by the number of elements of order $p$ and by the degrees on the side of
+order $q$. The case $q\mid t$, $p\nmid t$ is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{markers}\textup{(i)}]
+For $b\ne0$ the columns $v$ with $b^Tv=0$ are the columns on a line of the projective plane over
+$\F_q$. No two of the $n$ columns are proportional, so they are distinct points. Let $s$ be the number of columns on
+the line. For $u\in A$ the element $(u,b)$ satisfies $(u,b)^q=(qu',0)$, where $u'$ is the
+restriction of $u$ to the coordinates on the line, by summing geometric series. So it has order $q$ if and only
+if $u'=0$. Hence the line contributes, through the $q-1$ nonzero multiples of $b$,
+\[
+ w_s=(q-1)Q^{n-s}
+\]
+elements of order $q$. Each of them commutes exactly with the vectors supported on the line, by
+\eqref{coord}, and has degree $Q^s-1$.
+
+Next we list the lines. The three lines through $(0,0,1)$ and through all $X_i$, all $Y_j$ or all $Z_d$
+contain $q$, $q$ and $m$ columns. The other $q-2$ lines through $(0,0,1)$ contain none. Each of the
+remaining $q^2$ lines contains exactly one $X_i$ and one $Y_j$. It meets the line of the markers in
+$(-1,1,j-i)$, so it contains three columns if $j-i\in D$ and two otherwise. There are $qm$ lines of
+the first kind and $q(q-m)$ of the second.
+
+Consider now a nonzero vector $u\in A$. If its support is a single column, its degree is the sum of
+the $w_s$ over the lines through this column. For $X_i$ and $Y_j$ these are one line with $q$ columns, $m$
+with three and $q-m$ with two. For $Z_d$ these are the line of the markers and $q$ lines with
+three columns. If the support has at least two columns, it lies on at most one line. A line with $s$
+columns contains the supports of $Q^s-1-s(Q-1)$ such vectors, all of degree $w_s$. The remaining
+vectors have degree zero. Both multisets of degrees depend only on $q$, $m$ and $Q$, so
+Lemma~\ref{single} applies.
+\end{proof}
+
+\subsection{What two powers recover}\label{affineproof}
+\begin{proof}[Proof of Theorem~\ref{markers}\textup{(ii)}]
+Clearly (c) implies (d), and (d) implies (a).
+
+\emph{\textup{(a)} implies \textup{(b)}.} A witness for $\{p,q\}$ fixes the identity, the only common
+fixed point of $P_p$ and $P_q$. It therefore preserves the sets of elements of order $p$ and of order
+$q$. An iterate of $P_p$ sends every element to its component of order dividing $q$, and an iterate of $P_q$ sends it to
+its component of order dividing $p$. Two elements $u,v$ of orders $p$ and $q$ commute if and only if
+they are the components of one element. So the witness induces an isomorphism of the commuting graphs
+that preserves the sides.
+
+Consider the neighbourhoods of the elements of order $p$, that is, of the nonzero vectors of $A$. For two different columns there
+is a line through the first and not through the second, and every line contributes elements of
+order $q$. So the neighbourhoods of vectors supported on single columns are pairwise
+incomparable for different columns, and a vector with larger support has a strictly smaller neighbourhood. Hence the maximal
+neighbourhoods correspond to the columns, and the graph determines which sets of columns are
+the column sets of lines.
+
+Since $m<q$ and $q>3$, exactly two lines contain $q$ columns, so $\{X_i\}$ and
+$\{Y_j\}$ are recovered as an unordered pair, and the $Z_d$ are the remaining columns. The lines that meet both rows
+and contain a marker are the triples $\{X_i,Y_{i+d},Z_d\}$. If the witness exchanges the two rows, relabel the target by
+$X_i\mapsto Y_{-i}$, $Y_j\mapsto X_{-j}$, which preserves its triples and fixes the marker indices. So
+there are permutations $f,g$ of $\F_q$ and a bijection $h:D\to E$ with
+\begin{equation}\label{match}
+ g(i+d)=f(i)+h(d)\qquad(i\in\F_q,\ d\in D).
+\end{equation}
+For distinct $d,e\in D$ this gives $g(x+d-e)-g(x)=h(d)-h(e)$ for all $x$. The step $d-e$ generates the
+additive group of $\F_q$, so $g(x)=ax+b$, with $a\ne0$. Putting $i=0$ gives $h(d)=ad+c$ with
+$c=b-f(0)$. Hence $E=aD+c$.
+
+\emph{\textup{(b)} implies \textup{(c)}.} Let $E=aD+c$. The invertible linear map
+$T(x,y,z)=(x,y,az+cy)$ sends $X_i,Y_j,Z_d$ to $X_{ai},Y_{aj+c},Z_{ad+c}$. Permute the coordinates of
+$A$ accordingly and let $b\mapsto (T^{-1})^{T}b$ on $B$. The products $b^Tv$ are unchanged, so these
+maps are compatible with the actions and define an isomorphism $G_D\to G_E$.
+\end{proof}
+
+\subsection{The number of classes}
+By Theorem~\ref{markers} the number of isomorphism classes in the family, which is also the number
+of classes under $\sim_2$, is the number $N(q,m)$ of orbits of the affine group of $\F_q$ on
+$m$-subsets.
+
+\begin{corollary}\label{burnside}
+Put $C_d(k)=\binom{(q-1)/d}{k/d}$ if $d\mid k$ and $C_d(k)=0$ otherwise. Then
+\[
+N(q,m)=\frac{1}{q(q-1)}\left(\binom qm+q\sum_{\substack{d\mid q-1\\ d>1}}\varphi(d)\bigl(C_d(m)+C_d(m-1)\bigr)\right).
+\]
+\end{corollary}
+\begin{proof}
+We use Burnside's lemma. Nonzero translations fix no $m$-subset, since $0<m<q$. An affine map with
+multiplier of order $d>1$ has one fixed point and $(q-1)/d$ cycles of length $d$. An invariant
+$m$-subset either omits or contains the fixed point, which gives $C_d(m)+C_d(m-1)$. There are
+$q\varphi(d)$ such maps.
+\end{proof}
+
+For $m=\lfloor q/2\rfloor$ the first term is at least $2^q/((q+1)q(q-1))$, and the other terms
+contribute at most $2^{1+(q-1)/2}$ in total. So the first term gives the asymptotic value as
+$q\to\infty$. Small values are the following.\nopagebreak
+\begin{center}\nopagebreak
+\begin{tabular}{lrrrrrr}
+\toprule
+$q$ & 7 & 11 & 13 & 17 & 19 & 23\\
+$m=\lfloor q/2\rfloor$ &3&5&6&8&9&11\\
+$N(q,m)$ &2&6&14&95&280&2694\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Counting the witnesses}\label{counting}
+\subsection{Matchings of the triples}
+We first count at the level of the columns. For $m$-subsets $D,E$ of $\F_q$ put
+\[
+ \tau(D,E)=\bigl|\{(a,c)\in\F_q^\times\times\F_q:\ aD+c=E\}\bigr| .
+\]
+
+\begin{proposition}\label{matchings}
+The number of triples $(f,g,h)$ of permutations $f,g$ of $\F_q$ and a bijection $h:D\to E$ satisfying
+\eqref{match} is $q\,\tau(D,E)$. If exchanging the two rows is also allowed, the number is
+$2q\,\tau(D,E)$.
+\end{proposition}
+\begin{proof}
+By the proof of Theorem~\ref{markers}, every solution has the form $g(j)=aj+b$, $h(d)=ad+c$ and
+$f(i)=ai+b-c$ with $aD+c=E$. Conversely, these maps satisfy \eqref{match} for each $b\in\F_q$. The
+parameters are determined by $g$ and $h$, the latter because $|D|\ge2$. Composition with the exchange of the rows of the target gives a
+bijection between the solutions of the two orientations.
+\end{proof}
+
+In Example~\ref{pair}, $\tau(D,D)=2$ and $\tau(E,E)=3$, because the stabilisers in the affine group
+of order $42$ have orders two and three. The numbers of solutions of \eqref{match} from $D$ to $D$ and from
+$E$ to $E$ are therefore $14$ and $21$, and there are none from $D$ to $E$.
+
+\subsection{Bijections of the whole groups}
+For coprime integers $a$ and $\ell$ write $\ord_\ell(a)$ for the multiplicative order of $a$ modulo $\ell$. Let $L$ be
+the multiset of the sizes of the nonempty column sets of lines. It contains $q$ twice, $m$ once, $3$
+with multiplicity $qm$ and $2$ with multiplicity $q(q-m)$, where multiplicities are added if sizes coincide.
+For $s\in L$ let
+\[
+ u_s=Q^s-1-s(Q-1),\qquad w_s=(q-1)Q^{n-s}.
+\]
+Let $X$ be the multiset consisting of $n$ copies of $Q-1$, the $u_s$ for $s\in L$, and
+$Q^n-1-n(Q-1)-\sum_{s\in L}u_s$. Let $Y$ be the multiset consisting of the $w_s$ for $s\in L$ and
+$(q-2)(q-1)Q^n$. Put $J(d,N)=d^{N/d}(N/d)!$ for $d\mid N$, and
+\[
+ W(i,j)=2q\,\tau(D,E)\prod_{N\in X}J(i,N)\prod_{N\in Y}J(j,N).
+\]
+
+\begin{proposition}\label{counts}
+The number of witnesses $G_D\to G_E$ for $\{p,q\}$ is $W(\ord_p(q),\ord_q(p))$. The number of witnesses
+for all integers is $W(p-1,q-1)$.
+\end{proposition}
+\begin{proof}
+An element $x$ is determined by its components of order dividing $p$ and $q$, and the pairs of components are
+exactly the commuting pairs. So a witness for $\{p,q\}$ is the same as a pair of bijections, one
+between the elements of order $p$ and one between those of order $q$, that preserves commutation and
+commutes with $P_q$ on the first side and with $P_p$ on the second. For all integers, it has to
+commute with $P_t$ for all $t$ prime to $p$ on the first side and for all $t$ prime to $q$ on the second.
+
+\emph{Classes.} On each side put elements with equal neighbourhoods into one class. By the proof of
+Theorem~\ref{markers}, the classes of elements of order $p$ are as follows. Each column gives a class of
+$Q-1$ vectors. Each nonempty column set of a line, with $s$ columns, gives a class of $u_s$ vectors
+whose support has at least two columns and lies on this line. All other nonzero vectors form a class of
+isolated vertices. These are the members of $X$. On the other side, each line with $s\ge1$ columns
+gives a class of $w_s$ elements. The $q-2$ lines without columns together give the isolated class of
+$(q-2)(q-1)Q^n$ elements. These are the members of $Y$. All sizes are positive.
+
+\emph{Matchings of the classes.} An isomorphism of commuting graphs induces a bijection of the
+classes. It is determined by its effect on the columns, since the nonempty column sets of lines are determined by the columns
+they contain, and each class of the second kind has only one
+neighbouring class. By Proposition~\ref{matchings} there are at most $2q\,\tau(D,E)$ such
+bijections, and corresponding classes have equal sizes. Every one of them occurs. For the
+orientation-preserving ones this follows from the group isomorphisms given by
+$T(x,y,z)=(x,y,az+cy)$ and its composition with the maps $(x,y,z)\mapsto(x,y,z+b_0(x+y))$, which send
+$X_i,Y_j,Z_d$ to $X_{i+b_0},Y_{j+b_0},Z_d$. The exchange of rows is
+induced by the linear map $(x,y,z)\mapsto(y,x,-z)$, which sends $X_i$ to $Y_{-i}$, $Y_j$ to $X_{-j}$ and
+$Z_d$ to $-Z_d$. It maps the column sets of lines to column sets of lines, so the corresponding permutation of
+the coordinates and the corresponding bijection of the elements of order $q$ exist, because the class
+sizes agree.
+
+\emph{Bijections inside the classes.} Fix a matching of the classes. The required exponents act on the
+elements of order $\ell\in\{p,q\}$ through a subgroup of $(\Z/\ell)^\times$. For the pair $\{p,q\}$ it is
+generated by the other prime and has order $\ord_p(q)$ or $\ord_q(p)$. For all integers it is the whole group. This
+subgroup preserves each class, since powers prime to $\ell$ do not change the centraliser. It acts freely, since
+$x^t=x$ with $x$ of order $\ell$ forces $t\equiv1\bmod\ell$. If $d$ is its order, a class of $N$ elements
+consists of $N/d$ orbits of length $d$. The equivariant bijections between two such classes are obtained by matching the
+orbits and choosing the image of one representative in each, in $(N/d)!\,d^{N/d}=J(d,N)$
+ways. The choices for different classes are independent, and every choice preserves commutation.
+\end{proof}
+
+\subsection{The witness ratio}
+If $D$ and $E$ are not affinely equivalent, both counts are zero. Suppose now that they are affinely
+equivalent, so $\tau(D,E)>0$, and let $R$ be the number of witnesses for all integers divided by the
+number of witnesses for $\{p,q\}$. The common factor $2q\,\tau(D,E)$ cancels, and $R$ depends only on
+$p,q,m$ and $Q$. Put $H=Q^n$, $c=(q-2)(q-1)$ and
+\[
+ \alpha=\frac1{\ord_p(q)}-\frac1{p-1},\qquad
+ \beta=\frac1{\ord_q(p)}-\frac1{q-1}.
+\]
+Both numbers are nonnegative.
+
+\begin{proposition}\label{ratio}
+Fix $p$, $q$ and $m$, let $D,E$ be affinely equivalent $m$-subsets of $\F_q$, and let $Q$ run through the powers of $p$ with $q\mid Q-1$. If
+$\alpha=\beta=0$, then $R=1$ for all these $Q$. Otherwise, as $Q\to\infty$,
+\[
+ \log(1/R)=\alpha H\log(H/e)+\beta cH\log(cH/e)
+              +O_{p,q,m}(Q^{n-2}\log Q),
+\]
+and in particular $\log(1/R)=\Theta_{p,q,m}(|G_D|\log|G_D|)$.
+\end{proposition}
+\begin{proof}
+If $\alpha=\beta=0$, the two products agree factor by factor. In general, Stirling's formula gives,
+for fixed $d$ and $d\mid N$,
+\[
+ \log J(d,N)=\frac Nd(\log N-1)+O_d(1+\log N).
+\]
+The isolated class in $X$ has $H+O(Q^q)$ elements, since $u_s\le Q^s$ and $s\le q$. All other members of $X$ are
+$O(Q^q)$. The isolated class in $Y$ has $cH$ elements and all other members of $Y$ are $O(Q^{n-2})$, since $s\ge2$. The
+number of classes is bounded in terms of $q$ and $m$. Replacing $H+O(Q^q)$ by $H$ in $N(\log N-1)$ costs
+$O(Q^q\log Q)$, and $q\le n-2$. This proves the expansion. Since $\alpha,\beta\ge0$ are not both zero, the main
+term has order $H\log H$, and $|G_D|=q^3H$.
+\end{proof}
+
+\begin{example}
+Let $q=7$, $m=3$ and $p=2$. Then $\alpha=0$ and $\beta=\frac13-\frac16=\frac16$, and since $c=30$
+the main term is $5H\log(30H/e)$. For $Q=8$ the exact products give $\log(1/R)\approx4.59\cdot10^{17}$.
+So only a proportion of about $\exp(-4.59\cdot10^{17})$ of the witnesses for $\{2,7\}$ respects all powers. An example
+with $R=1$ is $p=5$, $q=7$, since each of these primes is a primitive root modulo the other.
+\end{example}
+
+\section{The relations on the class \texorpdfstring{$\mathcal C$}{C}}\label{hier}
+We prove \eqref{hierarchy}, and that both strict inclusions persist among the members of $\mathcal C$
+with elementary abelian Sylow subgroups.
+
+The equality is Corollary~\ref{unmatched}. For the first strict inclusion let the generator of $C_3$ act on
+$\F_7^2$ by $\diag(2,2)$ or by $\diag(2,4)$. Both groups have order $147$. In both, the $48$ nonzero
+elements of the kernel have order seven, and the remaining $98$ nonidentity elements have order three, since
+neither $2$ nor $4$ is $1$ modulo seven. So the cyclic subgroups of prime order in the two groups can be
+matched, and distinct ones meet only in the identity. Matching generators and their powers gives a
+witness for all integers. The groups are not isomorphic. Their normal subgroups of order seven are the
+invariant lines in $\F_7^2$, and there are eight and two of them.
+
+The program \texttt{check\_hierarchy.py} tests all powers for this pair and for an analogous pair of order
+$605=5\cdot11^2$.
+
+For the second strict inclusion take the groups of Example~\ref{pair} with $Q=8$. They satisfy
+$\sim_5$ but have no common witness for the exponents $2$ and $7$.\qed
+
+\begin{question}
+What is the smallest order of a pair of groups with elementary abelian Sylow subgroups that satisfies $\sim_5$ but
+not $\sim_2$? By \cite[Theorem~5]{four}, whose proof is computer-assisted, the order is at least $288$, and Example~\ref{pair} gives the upper bound $2^{51}\cdot7^3$.
+\end{question}
+
+\paragraph{Relation to the problems in \cite{FQRR}.}
+Problem~6.2 there asks for invariants that induce partitions strictly between those of the relations
+considered. On $\mathcal C$ the relation $\simpair$ coincides with $\sim_2$, so our results do not provide
+one. Problem~6.3 asks for the pairs of nonisomorphic groups with $\sim_2$. The groups of order $147$
+form such a pair, but we do not classify them. Problem~6.4 asks for classes of groups on which the
+comparison theorem of that paper can be strengthened. Theorem~\ref{main} and Corollary~\ref{unmatched} are of this kind, but
+they need two exponents at a time. By Theorem~\ref{markers} single exponents do not suffice on
+$\mathcal C$.
+
+\section{Formal verification, computations and limitations}\label{evidence}
+\subsection{The Lean statements}
+The repository \url{https://github.com/andebians/experiment-011-lean} contains a project for Lean~4 \cite{lean} with the library Mathlib \cite{mathlib}. The certXiv record
+of this paper names the exact commit. The project pins Lean 4.34.1 and all dependencies. The script \texttt{verify.sh} builds it, checks that $25$ named
+statements depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, and replays all project modules with \texttt{leanchecker}. The file
+\texttt{STATEMENTS.md} reproduces the main formal statements with the definitions they use.
+Table~\ref{tab:lean} relates them to the text. Its entries are among the $25$ names, except \lean{vertices}. The other names are an
+elementary first version of the affine argument (\lean{affine}, \lean{seven}, \lean{noMatchingSeven}), the degree
+distributions behind Theorem~\ref{markers}(i) (\lean{leftHist}, \lean{rightHist}) and a weaker estimate that this paper
+does not use (\lean{fraction}).
+
+\begin{table}[htb]
+\centering\small
+\begin{tabular}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+\toprule
+Text & Lean & Differences\\
+\midrule
+Theorem~\ref{main} & \lean{Reconstruction\dt twoPowers} & none (groups in \lean{Type})\\
+Lemma~\ref{trade} & \lean{IntersectionCounts\dt lower}, \lean{allCounts} & the reduction from groups to rows is not formal\\
+Proposition~\ref{prelim} & \lean{TreeTests\dt complement}, \lean{vertices} & complements given as products of $r$-groups; common colour set; marks count towards the width, so fewer tests are assumed\\
+Lemma~\ref{meet} & \lean{TreeTests\dt breadth} & lists of subgroups\\
+Theorem~\ref{rankbound} & \lean{TreeTests\dt rankComplement} & as for Proposition~\ref{prelim}\\
+Theorem~\ref{imagebound} & \lean{TreeTests\dt powerRankComplement}, \lean{thinVertices} & as for Proposition~\ref{prelim}; edges are counted, without the root\\
+Lemma~\ref{single} & \lean{Single\dt individual} & degrees include the identity\\
+Theorem~\ref{markers}(i) & \lean{MarkerColumns\dt markerIndividual} & assumes equal numbers of markers, at least two\\
+Theorem~\ref{markers}(ii) & \lean{MarkerColumns\dt classification}, \lean{groupToAffine}, \lean{affineToGroup} & assumes $q>3$, $|E|<q$ and two distinct markers in $D$\\
+Proposition~\ref{matchings} & \lean{RowCount\dt count} & orientation as a formal factor two\\
+Proposition~\ref{counts} & \lean{MarkerColumns\dt closedCount} & as for Theorem~\ref{markers}(ii), with two distinct markers in $E$\\
+Proposition~\ref{ratio} & \lean{MarkerColumns\dt logXY}, \lean{expansion}, \lean{growth}, \lean{equalProducts} & for the products without the common factor; all natural $Q$\\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the text and the formal statements.}\label{tab:lean}
+\end{table}
+
+For the asymptotics, Lean works with $J(d,N)=d^k k!$, $k=\lfloor N/d\rfloor$, for all $N$. With $\Lambda(x)=x(\log x-1)$, $K_0=3+qm+q(q-m)$ and
+$XY(i,j)=W(i,j)/(2q\,\tau(D,E))$, the theorem \lean{logXY} states
+\[
+ \Bigl|\log XY(i,j)-\frac{\Lambda(H)}i-\frac{\Lambda(cH)}j\Bigr|
+ \le(2n+3K_0+5)\,qQ^{n-2}\bigl(1+\log((q+c+1)H)\bigr)
+\]
+for all $q>m\ge3$, $Q\ge2$ and $i,j\ge1$. The expansion in Proposition~\ref{ratio} is the difference of
+two such estimates. The cancellation of the positive factor $2q\,\tau(D,E)$ is done in the text.
+
+\paragraph{Results without formalisation.}
+The following have written proofs only: Corollary~\ref{unmatched}, Proposition~\ref{criterion}, the reduction from groups to
+binary rows in Corollary~\ref{logtest}, all parts of Theorem~\ref{sharp} except the upper bound in (i),
+Lemma~\ref{truncate}, Corollary~\ref{smallrank}, Theorem~\ref{binarypaths}, Corollary~\ref{burnside}, and the assembly
+of \eqref{hierarchy}.
+
+\subsection{Finite checks}
+The directory \texttt{checks} of the repository contains fourteen Python programs. They compare the statements with
+direct enumeration on small groups. Among other things they recompute the counts in
+Examples~\ref{signs}, \ref{exbranch}, \ref{exlower} and~\ref{exbinary}, the table after
+Corollary~\ref{burnside}, the matching counts $14$ and $21$, and the comparison of paths with full
+trees for all ordered triples of cyclic-quotient subgroups in $C_4^2$, $C_4^2\times C_2$ and $C_4^3$. No proof
+depends on them. The file \texttt{checks/README.md} states the scope of each.
+
+\subsection{Limitations}
+\begin{itemize}
+\item Theorem~\ref{main} requires both factors to be abelian and their orders to be coprime. We do not know whether
+$\simpair$ implies $\sim_2$ for all finite groups.
+\item The branching bounds concern complements with prescribed labels. The lower bounds in
+Theorem~\ref{sharp}(iii) and~(iv) are proved for large primes only. For $r=2$ and exponent four the bound in~(iii)
+fails. For exponent $2^h$ with $h\ge3$, and for small odd primes with $a\ge3$, the least sufficient width is not determined here.
+\item We do not know whether the logarithmic bound of Corollary~\ref{logtest} is sharp for group actions.
+\item The smallest order of a separating pair with elementary abelian Sylow subgroups is not determined.
+\item The formalisation is partial, as described above.
+\end{itemize}
+
+\section*{Use of AI}
+This is AI-assisted work. AI systems were used for the mathematics, the Lean formalisation, the programs and the
+text, and for the internal reviews of earlier drafts. No independent human expert has reviewed it. Version~2 was
+prepared with Claude Opus~5.6 (Anthropic), working as an agent in Claude Code.
+
+\begin{thebibliography}{99}
+\bibitem{FQRR} A.~Fernandes, C.~Qureshi, L.~Reis and S.~Ribas,
+\emph{On a class of combinatorial group invariants}, preprint, version~1 (2026).
+\href{https://arxiv.org/abs/2609.20516v1}{arXiv:2609.20516}.
+\bibitem{Cam} P.~J.~Cameron,
+\emph{The power graph of a finite group, II},
+J. Group Theory 13 (2010), no.~6, 779--783.
+\href{https://doi.org/10.1515/jgt.2010.023}{doi:10.1515/jgt.2010.023}.
+\bibitem{omega} The Omega Institute,
+\emph{Finite groups with separately isomorphic power maps and no simultaneous power bijection}, online document (November 2026).
+\href{https://github.com/the-omega-institute/trureturing/blob/1eca2c1398808673d9cea89aa0833e81de4e12d9/docs/develop/theory/FINITE_GROUP_POWER_MAP_SEPARATION.md}{Version of commit \texttt{1eca2c13}}.
+\bibitem{four} A.~Bernhard,
+\emph{Two groups of order 288 with isomorphic power-map digraphs but no simultaneous power-preserving bijection}.
+certXiv: Journal of Certified and Reproducible Science (2026).
+\url{https://certxiv.org/abs/certxiv:2612.00056v3}.
+\bibitem{QR} C.~Qureshi and L.~Reis,
+\emph{On the functional graph of the power map over finite groups},
+Discrete Math. 346 (2023), no.~7, 113393.
+\href{https://doi.org/10.1016/j.disc.2023.113393}{doi:10.1016/j.disc.2023.113393}.
+\bibitem{ten} A.~Bernhard,
+\emph{Reconstructing power maps from exponent pairs. Separation, uniform commutation and a sharp bound at exponent 42}.
+certXiv: Journal of Certified and Reproducible Science (2026).
+\url{https://certxiv.org/abs/certxiv:2612.00066v2}.
+\bibitem{hall} A.~Bernhard,
+\emph{Two exponents suffice for coprime abelian-by-abelian split extensions}, research note, Math Experiments (12 December 2026).
+\href{https://github.com/andebians/math-experiments/blob/1164a3782058a00aac436e354aee34a50935b80e523bb44c7f6ffd107f668ce5/experiments/004/hall-pair.md}{Version of commit \texttt{1164a378}}.
+\bibitem{sylow} A.~Bernhard,
+\emph{Separating pairs with elementary abelian Sylow subgroups}, research note, Math Experiments (12 December 2026).
+\href{https://github.com/andebians/math-experiments/blob/1164a3782058a00aac436e354aee34a50935b80e523bb44c7f6ffd107f668ce5/experiments/004/abelian-sylow.md}{Version of commit \texttt{1164a378}}.
+\bibitem{DGR} H.~Dell, M.~Grohe and G.~Rattan,
+\emph{Lov\'asz meets Weisfeiler and Leman}, in: 45th International Colloquium on Automata, Languages, and
+Programming (ICALP 2018), LIPIcs 107, 40:1--40:14.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2018.40}{doi:10.4230/LIPIcs.ICALP.2018.40}.
+\bibitem{Dv} Z.~Dvo\v r\'ak,
+\emph{On recognizing graphs by numbers of homomorphisms},
+J. Graph Theory 64 (2010), no.~4, 330--342.
+\href{https://doi.org/10.1002/jgt.20461}{doi:10.1002/jgt.20461}.
+\bibitem{GRS} M.~Grohe, G.~Rattan and T.~Seppelt,
+\emph{Homomorphism tensors and linear equations},
+Adv. Comb. 2025:4, 50~pp.
+\href{https://doi.org/10.19086/aic.2025.4}{doi:10.19086/aic.2025.4}.
+\bibitem{trades} E.~Ghorbani, S.~Kamali, G.~B.~Khosrovshahi and D.~S.~Krotov,
+\emph{On the volumes and affine types of trades},
+Electron. J. Combin. 27 (2020), no.~1, P1.29.
+\href{https://doi.org/10.37236/8367}{doi:10.37236/8367}.
+\bibitem{Free} R.~Freese,
+\emph{Breadth two modular lattices},
+in: Proceedings of the University of Houston Lattice Theory Conference, Houston, 1973, 409--451.
+\url{https://www.math.uh.edu/~hjm/1973_Lattice/p00409-p00451.pdf}.
+\bibitem{DS} M.~Domokos and E.~Szab\'o,
+\emph{Helly dimension of algebraic groups},
+J. London Math. Soc. (2) 84 (2011), no.~1, 19--34.
+\href{https://doi.org/10.1112/jlms/jdq101}{doi:10.1112/jlms/jdq101}.
+\bibitem{LMPS} D.~Lokshtanov, P.~Misra, F.~Panolan and S.~Saurabh,
+\emph{Deterministic truncation of linear matroids},
+ACM Trans. Algorithms 14 (2018), no.~2, 1--20.
+\href{https://doi.org/10.1145/3170444}{doi:10.1145/3170444}.
+\bibitem{lean} L.~de~Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science 12699, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{mathlib} The mathlib Community,
+\emph{The Lean mathematical library},
+in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 2020, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}

@@ -93,3 +93,11 @@ import PowerMaps.Growth
 #check MarkerColumns.expansion
 #check MarkerColumns.growth
 #check MarkerColumns.equalProducts
+#check IntersectionCounts.lower
+#check IntersectionCounts.allCounts
+#check TreeTests.complement
+#check TreeTests.breadth
+#check TreeTests.rankComplement
+#check RowCount.count
+#check MarkerColumns.groupToAffine
+#check MarkerColumns.affineToGroup

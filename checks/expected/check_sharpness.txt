@@ -1,0 +1,8 @@
+abstract ranks 1 through 4, primes 2, 3, 5 passed
+character pairs 2 prime 3 narrow multisets with empty padding 16
+mixed 272 path counts agree, fork counts 81 243
+pure 272 path counts agree, fork counts 81 243
+character pairs 2 prime 5 narrow multisets with empty padding 16
+mixed 272 path counts agree, fork counts 625 3125
+pure 272 path counts agree, fork counts 625 3125
+character pairs 3 prime 65537 narrow multisets with empty padding 2080

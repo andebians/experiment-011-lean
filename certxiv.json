@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"run": "checks/run_checks.py", "args": ["011"], "timeout_seconds": 240},
+    {"run": "checks/run_checks.py", "args": ["014"], "timeout_seconds": 180},
+    {"run": "checks/run_checks.py", "args": ["examples"], "timeout_seconds": 60}
+  ]
+}

@@ -1,0 +1,2 @@
+Order 147: 147 x 21 powers, normal lines 8 vs 2
+Order 605: 605 x 55 powers, normal lines 12 vs 2

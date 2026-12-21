@@ -1,0 +1,5 @@
+(0,) 390 lifted, 6 base
+(0, 1) 1440 lifted, 12 base
+(0, 1, 1) 196200 lifted, 72 base
+(0, 1, 2) 1440 lifted, 12 base
+2100 elements, 1440 Hall-side elements, OK

@@ -1,0 +1,2 @@
+5040 permutations, 256 subsets
+singletons: 48 through pairs: 16 all subsets: 16

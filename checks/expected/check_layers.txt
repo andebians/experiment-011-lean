@@ -1,0 +1,2 @@
+256 subsets, 3 layers, 2 primes: all 1536 differences agree
+parity trades attain the binary bound for k = 1 through 6

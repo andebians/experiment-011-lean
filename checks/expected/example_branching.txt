@@ -1,0 +1,8 @@
+fork (S1, S2): 27  path S2: 9  value of S1 at the identity: 3
+mark M with two branches S1: 9  with one: 3  with none: 3
+dropping both branches would predict 27 instead of 9
+vertex bounds: 6 4 3
+moduli (9, 3) : 8 kernels, 512 triples, 90 path signatures, each determines one tree
+moduli (9, 9) : 17 kernels, 4913 triples, 87 path signatures, each determines one tree
+moduli (25, 5) : 12 kernels, 1728 triples, 90 path signatures, each determines one tree
+OK

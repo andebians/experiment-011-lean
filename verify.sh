@@ -64,7 +64,7 @@ PY
 step "6. build (lake build)"
 lake build
 
-step "7. check all 17 named results and their axiom dependencies"
+step "7. check all 25 named results and their axiom dependencies"
 lake env lean PowerMaps.lean > "$TMP/axioms.txt" 2>&1 || { cat "$TMP/axioms.txt"; exit 1; }
 cat "$TMP/axioms.txt"
 python3 -I - "$TMP/axioms.txt" <<'PY'
@@ -72,7 +72,7 @@ import re, sys
 from pathlib import Path
 names = re.findall(r'^#print axioms (\S+)$', Path('PowerMaps.lean').read_text(), re.M)
 audit = Path('PowerMaps/Audit/Statements.lean').read_text()
-if len(set(names)) != 17 or names != re.findall(r'^#check (\S+)$', audit, re.M):
+if len(set(names)) != 25 or names != re.findall(r'^#check (\S+)$', audit, re.M):
     sys.exit('statement list mismatch')
 mods = {p.stem for p in Path('PowerMaps').glob('*.lean')}
 if len(mods) != 76 or mods != set(re.findall(r'^import PowerMaps\.(\w+)$', audit, re.M)):
@@ -89,7 +89,7 @@ for name in names:
     match = re.fullmatch(r'depends on axioms: \[(.*)\]', tail)
     if not match or not set(match[1].split(', ')) <= allowed:
         sys.exit('unexpected axiom report: ' + entries[0])
-print('17 statements checked against the standard axiom allowlist')
+print('25 statements checked against the standard axiom allowlist')
 PY
 
 step "8. kernel replay of all modules including audit and root"
