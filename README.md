@@ -1,6 +1,6 @@
 # Reconstruction from two power maps in finite groups: Lean project, checks and manuscript
 
-This repository accompanies version 2 of the paper *Reconstruction from two power maps in finite
+This repository accompanies version 3 of the paper *Reconstruction from two power maps in finite
 groups. Coprime abelian factors, affine classification and exact witness counts*
 ([PDF](paper/PowerMaps.pdf), [source](paper/PowerMaps.tex)).
 
